@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="illustration/onboarding-materi">
+<path id="Vector" d="M120 224C173.019 224 216 181.019 216 128C216 74.9807 173.019 32 120 32C66.9807 32 24 74.9807 24 128C24 181.019 66.9807 224 120 224Z" fill="#F0EEE9"/>
+<path id="Vector_2" d="M152 30H88C80.268 30 74 36.268 74 44V192C74 199.732 80.268 206 88 206H152C159.732 206 166 199.732 166 192V44C166 36.268 159.732 30 152 30Z" fill="#3443D6" stroke-width="2" stroke="#1C1B18"/>
+<path id="Vector_3" d="M155 34H93C86.9249 34 82 38.9249 82 45V191C82 197.075 86.9249 202 93 202H155C161.075 202 166 197.075 166 191V45C166 38.9249 161.075 34 155 34Z" fill="white" stroke-width="2" stroke="#1C1B18"/>
+<path id="Vector_4" d="M114 46H134" stroke-width="4" stroke-linecap="round" stroke="#CFCBC2"/>
+<path id="Vector_5" d="M107 62H99C96.2386 62 94 64.2386 94 67V75C94 77.7614 96.2386 80 99 80H107C109.761 80 112 77.7614 112 75V67C112 64.2386 109.761 62 107 62Z" fill="#FFE45C" stroke-width="2" stroke="#1C1B18"/>
+<path id="Vector_6" d="M120 66H154M120 76H144" stroke-width="4" stroke-linecap="round" stroke="#CFCBC2"/>
+<path id="Vector_7" d="M107 92H99C96.2386 92 94 94.2386 94 97V105C94 107.761 96.2386 110 99 110H107C109.761 110 112 107.761 112 105V97C112 94.2386 109.761 92 107 92Z" fill="#DDE3FF" stroke-width="2" stroke="#1C1B18"/>
+<path id="Vector_8" d="M120 96H154M120 106H140" stroke-width="4" stroke-linecap="round" stroke="#CFCBC2"/>
+<path id="Vector_9" d="M107 122H99C96.2386 122 94 124.239 94 127V135C94 137.761 96.2386 140 99 140H107C109.761 140 112 137.761 112 135V127C112 124.239 109.761 122 107 122Z" fill="#3443D6" stroke-width="2" stroke="#1C1B18"/>
+<path id="Vector_10" d="M120 126H154M120 136H148" stroke-width="4" stroke-linecap="round" stroke="#CFCBC2"/>
+<path id="Vector_11" d="M150 156H98C95.7909 156 94 157.791 94 160C94 162.209 95.7909 164 98 164H150C152.209 164 154 162.209 154 160C154 157.791 152.209 156 150 156Z" fill="#E4E1DA"/>
+<path id="Vector_12" d="M128 156H98C95.7909 156 94 157.791 94 160C94 162.209 95.7909 164 98 164H128C130.209 164 132 162.209 132 160C132 157.791 130.209 156 128 156Z" fill="#3443D6"/>
+<path id="Vector_13" d="M62 160C54 154 42 153 32 157V193C42 189 54 190 62 196V160Z" fill="white" stroke-width="2" stroke-linejoin="round" stroke="#1C1B18"/>
+<path id="Vector_14" d="M62 160C70 154 82 153 92 157V193C82 189 70 190 62 196V160Z" fill="#FFE45C" stroke-width="2" stroke-linejoin="round" stroke="#1C1B18"/>
+<path id="Vector_15" d="M40 167C45 166 50 166 55 168M40 176C45 175 50 175 55 177" stroke-width="3" stroke-linecap="round" stroke="#CFCBC2"/>
+<path id="Vector_16" d="M192 46L195 53L202 56L195 59L192 66L189 59L182 56L189 53L192 46Z" fill="#3443D6"/>
+<path id="Vector_17" d="M44 92L46 96L50 98L46 100L44 104L42 100L38 98L42 96L44 92Z" fill="#FFE45C" stroke-width="1.5" stroke-linejoin="round" stroke="#1C1B18"/>
+</g>
+</svg>

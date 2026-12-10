@@ -1,0 +1,3565 @@
+/* ==========================================================================
+   style.css — Slicing LMS SMK UMMI Bogor (Splash, Onboarding, Sambutan, Masuk, Profil, Beranda)
+   Satu-satunya file CSS proyek.
+
+   Urutan isi:
+     1. Token (semua nilai dari design.md + ukuran layar dari frame Figma)
+     2. Reset / base
+     3. Layout
+     4. Komponen (dipakai bersama oleh semua halaman)
+     5. Style per halaman
+     6. Media queries, dari layar kecil ke besar
+
+   Mobile-first: gaya dasar untuk lebar >= 320px, lalu
+   375 (frame desain), 425, 768, 1024, 1280, 1440, 1920.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+
+/* ==========================================================================
+   1. TOKEN
+   ========================================================================== */
+
+:root {
+  /* ---------- 1.1 Warna primitive (jangan dipakai langsung di komponen) ---------- */
+  --color-white: #FFFFFF;
+
+  --color-neutral-50: #F7F8FA;
+  --color-neutral-100: #EFF1F4;
+  --color-neutral-200: #E2E5EA;
+  --color-neutral-300: #CBD0D8;
+  --color-neutral-400: #9AA1AD;
+  --color-neutral-500: #6B7280;
+  --color-neutral-600: #4B5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1F2937;
+  --color-neutral-900: #111827;
+
+  --color-primary-50: #EEF1FF;
+  --color-primary-100: #DDE3FF;
+  --color-primary-200: #BCC7FF;
+  --color-primary-300: #93A3FB;
+  --color-primary-400: #6B7CF3;
+  --color-primary-500: #4A5AE8;
+  --color-primary-600: #3443D6;
+  --color-primary-700: #2A35B0;
+  --color-primary-800: #232D8A;
+  --color-primary-900: #1C2466;
+
+  --color-info-50: #F0F9FF;
+  --color-info-100: #E0F2FE;
+  --color-info-200: #BAE6FD;
+  --color-info-300: #7DD3FC;
+  --color-info-400: #38BDF8;
+  --color-info-500: #0EA5E9;
+  --color-info-600: #0284C7;
+  --color-info-700: #0369A1;
+  --color-info-800: #075985;
+  --color-info-900: #0C4A6E;
+
+  --color-success-50: #F0FDF4;
+  --color-success-100: #DCFCE7;
+  --color-success-200: #BBF7D0;
+  --color-success-300: #86EFAC;
+  --color-success-400: #4ADE80;
+  --color-success-500: #22C55E;
+  --color-success-600: #16A34A;
+  --color-success-700: #15803D;
+  --color-success-800: #166534;
+  --color-success-900: #14532D;
+
+  --color-warning-50: #FFFBEB;
+  --color-warning-100: #FEF3C7;
+  --color-warning-200: #FDE68A;
+  --color-warning-300: #FCD34D;
+  --color-warning-400: #FBBF24;
+  --color-warning-500: #F59E0B;
+  --color-warning-600: #D97706;
+  --color-warning-700: #B45309;
+  --color-warning-800: #92400E;
+  --color-warning-900: #78350F;
+
+  --color-danger-50: #FEF2F2;
+  --color-danger-100: #FEE2E2;
+  --color-danger-200: #FECACA;
+  --color-danger-300: #FCA5A5;
+  --color-danger-400: #F87171;
+  --color-danger-500: #EF4444;
+  --color-danger-600: #DC2626;
+  --color-danger-700: #B91C1C;
+  --color-danger-800: #991B1B;
+  --color-danger-900: #7F1D1D;
+
+  --color-accent-50: #FFFCEB;
+  --color-accent-100: #FFF6C2;
+  --color-accent-300: #FFEC80;
+  --color-accent-400: #FFE45C;
+  --color-accent-700: #8A6A00;
+
+  /* ---------- 1.2 Warna semantic: latar ---------- */
+  --color-bg-page: var(--color-neutral-50);
+  --color-bg-surface: var(--color-white);
+  --color-bg-subtle: var(--color-neutral-100);
+  --color-bg-primary: var(--color-primary-600);
+  --color-bg-primary-pressed: var(--color-primary-800);
+  --color-bg-primary-subtle: var(--color-primary-50);
+  --color-bg-disabled: var(--color-neutral-200);
+  --color-bg-accent: var(--color-primary-50);
+  --color-bg-accent-subtle: var(--color-neutral-50);
+  --color-bg-inverse: var(--color-neutral-900);
+  --color-bg-danger: var(--color-danger-600);
+  --color-bg-danger-pressed: var(--color-danger-800);
+
+  /* ---------- 1.3 Warna semantic: teks ---------- */
+  --color-text-default: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-primary: var(--color-primary-700);
+  --color-text-on-primary: var(--color-white);
+  --color-text-on-accent: var(--color-primary-700);
+  --color-text-inverse: var(--color-white);
+  --color-text-disabled: var(--color-neutral-400);
+  --color-text-danger: var(--color-danger-700);
+
+  /* ---------- 1.4 Warna semantic: garis ---------- */
+  --color-border-default: var(--color-neutral-200);
+  --color-border-edge: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-500);
+  --color-border-focus: var(--color-primary-600);
+  --color-border-danger: var(--color-danger-600);
+  --color-border-primary: var(--color-primary-600);
+  --color-border-primary-edge: var(--color-primary-600);
+  --color-border-danger-edge: var(--color-danger-600);
+  --color-border-accent: var(--color-primary-300);
+  --color-progress-track: var(--color-neutral-200);
+
+  /* ---------- 1.5 Warna semantic: status (bg / fg / solid) ---------- */
+  --color-status-neutral-bg: var(--color-neutral-100);
+  --color-status-neutral-fg: var(--color-neutral-800);
+  --color-status-neutral-solid: var(--color-neutral-700);
+  --color-status-info-bg: var(--color-info-100);
+  --color-status-info-fg: var(--color-info-800);
+  --color-status-info-solid: var(--color-info-700);
+  --color-status-success-bg: var(--color-success-100);
+  --color-status-success-fg: var(--color-success-800);
+  --color-status-success-solid: var(--color-success-700);
+  --color-status-warning-bg: var(--color-warning-100);
+  --color-status-warning-fg: var(--color-warning-800);
+  --color-status-warning-solid: var(--color-warning-700);
+  --color-status-danger-bg: var(--color-danger-100);
+  --color-status-danger-fg: var(--color-danger-800);
+  --color-status-danger-solid: var(--color-danger-700);
+
+  /* ---------- 1.6 Warna chart & mata pelajaran ---------- */
+  --color-chart-self: var(--color-primary-600);
+  --color-chart-compare: var(--color-neutral-300);
+  --color-chart-grid: var(--color-neutral-200);
+
+  --color-subject-biru-bg: #DCEBFF;
+  --color-subject-biru-fg: #1D4E9E;
+  --color-subject-hijau-bg: #DDF4E4;
+  --color-subject-hijau-fg: #1F6B3A;
+  --color-subject-oranye-bg: #FFE7D4;
+  --color-subject-oranye-fg: #9A4510;
+  --color-subject-merah-bg: #FFE0E3;
+  --color-subject-merah-fg: #A3253A;
+  --color-subject-ungu-bg: #EDE3FF;
+  --color-subject-ungu-fg: #5B2DA8;
+  --color-subject-toska-bg: #D5F3F0;
+  --color-subject-toska-fg: #11655E;
+  --color-subject-kuning-bg: #FFF1C7;
+  --color-subject-kuning-fg: #7A5600;
+  --color-subject-coklat-bg: #F1E6DC;
+  --color-subject-coklat-fg: #6E4A2E;
+
+  /* ---------- 1.7 Tipografi (DM Sans, ukuran dalam rem) ---------- */
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
+  --font-size-24: 1.5rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+
+  --line-height-16: 1rem;
+  --line-height-20: 1.25rem;
+  --line-height-22: 1.375rem;
+  --line-height-24: 1.5rem;
+  --line-height-28: 1.75rem;
+  --line-height-32: 2rem;
+  --line-height-36: 2.25rem;
+  --line-height-40: 2.5rem;
+
+  /* Gaya teks (shorthand `font`) + letter-spacing pasangannya */
+  --font-display-lg: var(--font-weight-bold) var(--font-size-32)/var(--line-height-40) var(--font-sans);
+  --tracking-display-lg: -0.015em;
+  --font-display-md: var(--font-weight-bold) var(--font-size-28)/var(--line-height-36) var(--font-sans);
+  --tracking-display-md: -0.015em;
+  --font-display-sm: var(--font-weight-bold) var(--font-size-24)/var(--line-height-32) var(--font-sans);
+  --tracking-display-sm: -0.01em;
+  --font-heading-h1: var(--font-weight-semibold) var(--font-size-22)/var(--line-height-28) var(--font-sans);
+  --tracking-heading-h1: -0.01em;
+  --font-heading-h2: var(--font-weight-semibold) var(--font-size-20)/var(--line-height-28) var(--font-sans);
+  --tracking-heading-h2: -0.005em;
+  --font-heading-h3: var(--font-weight-semibold) var(--font-size-18)/var(--line-height-24) var(--font-sans);
+  --tracking-heading-h3: -0.005em;
+  --font-heading-h4: var(--font-weight-semibold) var(--font-size-16)/var(--line-height-22) var(--font-sans);
+  --tracking-heading-h4: -0.0025em;
+  --font-body-lg: var(--font-weight-regular) var(--font-size-16)/var(--line-height-24) var(--font-sans);
+  --font-body-lg-strong: var(--font-weight-semibold) var(--font-size-16)/var(--line-height-24) var(--font-sans);
+  --font-body-md: var(--font-weight-regular) var(--font-size-14)/var(--line-height-20) var(--font-sans);
+  --font-body-md-strong: var(--font-weight-semibold) var(--font-size-14)/var(--line-height-20) var(--font-sans);
+  --font-body-sm: var(--font-weight-regular) var(--font-size-12)/var(--line-height-16) var(--font-sans);
+  --font-label-lg: var(--font-weight-semibold) var(--font-size-16)/var(--line-height-24) var(--font-sans);
+  --font-label-md: var(--font-weight-semibold) var(--font-size-14)/var(--line-height-20) var(--font-sans);
+  --font-label-sm: var(--font-weight-semibold) var(--font-size-12)/var(--line-height-16) var(--font-sans);
+  --tracking-label-sm: 0.0025em;
+  --font-label-xs: var(--font-weight-bold) var(--font-size-12)/var(--line-height-16) var(--font-sans);
+  --tracking-label-xs: 0.005em;
+  --font-caption-md: var(--font-weight-medium) var(--font-size-14)/var(--line-height-20) var(--font-sans);
+  --font-caption-sm: var(--font-weight-medium) var(--font-size-12)/var(--line-height-16) var(--font-sans);
+
+  /* ---------- 1.8 Spacing (kelipatan 4) ---------- */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  --space-page-x: var(--spacing-4);
+  --space-section: var(--spacing-6);
+  --space-card-padding: var(--spacing-4);
+  --space-stack-xs: var(--spacing-1);
+  --space-stack-sm: var(--spacing-2);
+  --space-stack-md: var(--spacing-3);
+  --space-stack-lg: var(--spacing-4);
+  --space-inline: var(--spacing-2);
+  --space-control-x: var(--spacing-4);
+  --space-badge-x: var(--spacing-2);
+  --space-form-gap: 0.875rem;        /* 14: gap Form di template Login (design.md 10.1) */
+  --space-form-gap-sm: 0.625rem;     /* 10: gap Form di frame "Masuk / pertama kali" */
+  --space-screen-section: 1.75rem;   /* 28: jarak antar section layar Playground */
+
+  /* ---------- 1.9 Ukuran ---------- */
+  --size-touch: 3rem;
+  --size-button: 3rem;
+  --size-button-sm: 2.5rem;
+  --size-input: 3rem;
+  --size-list-item: 3.5rem;
+  --size-appbar: 4rem;               /* komponen App Bar = 64 */
+  --size-appbar-compact: 3.5625rem;  /* 57: App Bar di frame "Masuk / gagal" */
+  --size-bottomnav: 5.25rem;         /* komponen Bottom Nav = 84 */
+  --size-badge: 1.5rem;
+  --size-progress: 0.5rem;
+  --size-icon-sm: 1.25rem;
+  --size-icon-md: 1.5rem;
+  --size-icon-lg: 2rem;
+  --size-avatar-sm: 2rem;
+  --size-avatar-md: 2.5rem;
+  --size-avatar-lg: 3.5rem;
+
+  /* ---------- 1.10 Radius ---------- */
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 999px;
+
+  /* ---------- 1.11 Garis, elevasi, fokus, gerak ---------- */
+  --border-width-default: 1px;
+  --border-width-focus: 2px;
+  --border-width-checkbox: 1.5px;
+  --border-width-banner: 4px;
+  --border-width-avatar-ring: 2px;
+
+  --shadow-elevation-2: 0 4px 12px rgba(15, 23, 41, 0.10);   /* hanya sheet & modal */
+  --ring-focus: 0 0 0 2px var(--color-bg-surface), 0 0 0 4px var(--color-text-default);
+
+  --duration-fast: 150ms;
+  --duration-screen: 300ms;          /* pergantian layar di app.html */
+
+  /* ---------- 1.12 Token komponen (design.md bagian 6–9) ---------- */
+  --button-padding-x: var(--spacing-5);           /* 20 */
+  --button-gap: var(--spacing-2);                 /* 8 */
+  --button-pressed-offset: 0.125rem;              /* isi turun 2px saat ditekan */
+
+  --field-stack-gap: var(--spacing-2);            /* label–field–bantuan */
+  --field-padding-x: 0.875rem;                    /* 14 */
+  --field-gap: 0.625rem;                          /* 10 */
+  --field-password-padding-right: var(--spacing-1);
+  --field-toggle-size: 2.75rem;                   /* tombol mata 44×44 */
+
+  --checkbox-size: 1.25rem;                       /* 20 */
+  --checkbox-radius: 5px;
+  --checkbox-gap: var(--spacing-3);               /* 12 */
+  --checkbox-icon-size: 0.875rem;                 /* ikon check 14 */
+
+  --banner-padding-y: var(--spacing-3);           /* 12 */
+  --banner-padding-right: var(--spacing-1);       /* 4 */
+  --banner-padding-left: 0.875rem;                /* 14 */
+  --banner-gap: var(--spacing-3);
+  --banner-text-gap: 0.125rem;                    /* 2, dari frame Figma */
+  --banner-icon-size: 1.375rem;                   /* 22, dari aset Figma */
+
+  --carousel-dot-size: 0.375rem;                  /* 6 */
+  --carousel-dot-active-width: 1.125rem;          /* 18 */
+  --carousel-dot-radius: 3px;
+  --carousel-gap: 0.375rem;                       /* 6 */
+
+  --page-title-lg-gap: var(--spacing-2);          /* design.md: Page Title lg */
+  --page-title-md-gap: var(--spacing-1);          /* design.md: Page Title md */
+  --page-title-gap: var(--spacing-2);             /* 8, dipakai: sesuai frame Figma */
+
+  --appbar-padding-x: var(--spacing-1);
+  --appbar-gap: var(--spacing-1);
+
+  --logo-mark-width: 9.75rem;                     /* 156 */
+  --logo-mark-height: 3rem;                       /* 48 */
+
+  /* ---------- 1.13 Layout (diubah di media queries) ---------- */
+  --layout-gutter: var(--space-page-x);
+  --layout-card-width: 30rem;                     /* kartu Masuk di tablet, ±480px */
+  --layout-page-width: 30rem;                     /* kolom layar Buat akun di tablet/desktop */
+  --layout-page-wide: 40rem;                      /* kolom layar Profil di tablet/desktop */
+
+  /* ---------- 1.14 Token layar Buat akun & Profil (frame P2–P6, A6) ---------- */
+  --color-overlay: rgba(17, 24, 39, 0.6);         /* lapisan gelap di belakang sheet */
+  --color-skeleton: var(--color-bg-subtle);       /* design.md 9.2: skeleton statis bg/subtle */
+  --color-banner-warning-bg: var(--color-accent-100);     /* design.md 9.1: warning accent/100 */
+  --color-banner-warning-edge: var(--color-accent-700);   /* design.md 9.1: warning accent/700 */
+
+  --content-gap: 0.875rem;                        /* 14: gap Konten */
+  --content-padding-top: var(--spacing-2);        /* 8 */
+  --content-padding-bottom: var(--spacing-6);     /* 24 */
+  --section-gap: var(--spacing-3);                /* 12: judul bagian → isi */
+
+  --steps-gap: 0.625rem;                          /* 10: header → segmen */
+  --steps-segment-gap: var(--spacing-1);          /* 4 */
+  --steps-segment-height: 0.5rem;                 /* 8 */
+  --steps-segment-radius: 4px;
+
+  --list-item-padding: var(--spacing-3) var(--spacing-2) var(--spacing-3) var(--spacing-4);   /* 12 8 12 16 */
+  --list-item-gap: 0.875rem;                      /* 14 */
+  --list-item-text-gap: 0.125rem;                 /* 2 */
+  --list-item-chevron: 2.5rem;                    /* area chevron 40 */
+
+  --subject-tile-size: 3rem;                      /* 48 */
+  --subject-tile-radius: var(--radius-md);        /* 6 */
+
+  --size-icon-xs: 1rem;                           /* 16 */
+  --size-avatar-xl: 5.0625rem;                    /* 81: avatar kepala Profil */
+  --size-avatar-edit: 1.4375rem;                  /* 23: tombol pensil di avatar */
+  --size-uploader: 7.5rem;                        /* 120: Avatar Uploader */
+  --size-uploader-badge: 2.5rem;                  /* 40: lingkaran kamera */
+  --size-illustration-md: 12.5rem;                /* 200: ilustrasi Izin notifikasi */
+  --size-illustration-sm: 10rem;                  /* 160: ilustrasi Selesai */
+  --size-textarea: 7.5rem;                        /* 120: tinggi Text Area */
+
+  --req-gap: var(--spacing-2);                    /* 8: antar syarat sandi */
+  --help-gap: 0.375rem;                           /* 6: ikon → teks bantuan */
+
+  --sheet-padding: var(--spacing-2) var(--spacing-4) var(--spacing-6);   /* 8 16 24 */
+  --sheet-handle-width: 2.5rem;                   /* 40 */
+  --sheet-handle-height: 0.25rem;                 /* 4 */
+
+  --snackbar-width: 20.5rem;                      /* 328 */
+  --snackbar-padding: var(--spacing-1) var(--spacing-1) var(--spacing-1) var(--spacing-4);
+
+  --bottomnav-indicator-width: 3.5rem;            /* 56 */
+  --bottomnav-indicator-height: 1.875rem;         /* 30 */
+  --bottomnav-indicator-radius: 15px;
+
+  --otp-gap: 0.875rem;                            /* 14: antar kotak OTP */
+
+  --duration-sheet: 250ms;
+  --duration-upload-step: 250ms;
+}
+
+
+/* ==========================================================================
+   2. RESET / BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  font: var(--font-body-lg);
+  color: var(--color-text-default);
+  background-color: var(--color-bg-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+p {
+  overflow-wrap: break-word;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Atribut hidden selalu menang atas display milik komponen (satu kelas) */
+body [hidden] {
+  display: none;
+}
+
+/* Teks hanya untuk pembaca layar */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Fokus keyboard: cincin dua lapis (design.md 6.1) */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+
+/* ==========================================================================
+   3. LAYOUT
+   ========================================================================== */
+
+/* Halaman setinggi layar (dipasang di <body>) */
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.page--index {
+  background-color: var(--color-bg-page);
+}
+
+/* App Bar 64: tombol kembali di kiri, logo di tengah */
+.app-bar {
+  display: grid;
+  grid-template-columns: var(--size-touch) 1fr var(--size-touch);
+  align-items: center;
+  gap: var(--appbar-gap);
+  min-height: var(--size-appbar);
+  padding: 0 var(--appbar-padding-x);
+}
+
+.app-bar__logo {
+  justify-self: center;
+}
+
+/* Layar di app.html: satu tampil, lainnya [hidden]; muncul dengan fade */
+.app-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  animation: screen-in var(--duration-screen) ease-out both;
+}
+
+.app-screen[hidden] {
+  display: none;
+}
+
+.app-screen:focus-visible {
+  box-shadow: none;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-2));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Layar Buat akun & Profil: App Bar, Konten, lalu Action Bar / Bottom Nav di bawah */
+.app-screen--app {
+  background-color: var(--color-bg-page);
+}
+
+.app-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  margin-inline: auto;
+  background-color: var(--color-bg-page);
+}
+
+.app-page__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.app-page__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--content-gap);
+  padding: var(--content-padding-top) var(--layout-gutter) var(--content-padding-bottom);
+}
+
+/* Isi di tengah layar (frame P6 Selesai) */
+.app-page__content--center {
+  justify-content: center;
+  padding-top: var(--content-padding-bottom);
+}
+
+/* Judul App Bar di tengah (tanpa logo) */
+.app-bar__title {
+  grid-column: 2;
+  font: var(--font-heading-h2);
+  letter-spacing: var(--tracking-heading-h2);
+  text-align: center;
+}
+
+/* Judul App Bar halaman: heading/h4 rata kiri */
+.app-bar__title--start {
+  overflow: hidden;
+  font: var(--font-heading-h4);
+  letter-spacing: var(--tracking-heading-h4);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Action Bar: tombol utama menempel di bawah layar */
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--layout-gutter) var(--spacing-4);
+  border-top: var(--border-width-default) solid var(--color-border-default);
+  background-color: var(--color-bg-surface);
+}
+
+/* App Bar 57 (frame "Masuk / gagal"): logo tetap 8px dari atas seperti frame lain */
+.app-bar--compact {
+  min-height: var(--size-appbar-compact);
+}
+
+.app-bar--compact .app-bar__logo {
+  align-self: start;
+  margin-top: var(--spacing-2);
+}
+
+
+/* ==========================================================================
+   4. KOMPONEN
+   ========================================================================== */
+
+/* ---------- 4.1 Logo ---------- */
+
+/* Logo Mark 156×48: gambar dipotong atas-bawah seperti di Figma */
+.logo-mark {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--logo-mark-width);
+  height: var(--logo-mark-height);
+  overflow: hidden;
+}
+
+.logo-mark__img {
+  position: absolute;
+  top: -25%;
+  left: 0;
+  width: 99.92%;
+  height: 141.67%;
+  max-width: none;
+}
+
+/* ---------- 4.2 Button ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  min-height: var(--size-button);
+  padding: 0 var(--button-padding-x);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-lg);
+  font: var(--font-body-lg-strong);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.btn:active:not(:disabled) {
+  padding-top: var(--button-pressed-offset);
+}
+
+.btn--primary {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-on-primary);
+}
+
+.btn--primary:active:not(:disabled) {
+  background-color: var(--color-bg-primary-pressed);
+}
+
+.btn--secondary {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border-edge);
+  color: var(--color-text-primary);
+}
+
+.btn--secondary:active:not(:disabled) {
+  background-color: var(--color-bg-primary-subtle);
+}
+
+.btn:disabled {
+  background-color: var(--color-bg-disabled);
+  border-color: transparent;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn__icon {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+/* ---------- 4.3 Icon Button 48×48 ---------- */
+
+.icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border-radius: var(--radius-lg);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.icon-btn:active {
+  background-color: var(--color-bg-primary-subtle);
+}
+
+.icon-btn--primary {
+  background-color: var(--color-bg-primary);
+}
+
+.icon-btn--primary:active {
+  background-color: var(--color-bg-primary-pressed);
+}
+
+.icon-btn__icon {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
+/* ---------- 4.4 Text Link (area sentuh 48) ---------- */
+
+.text-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-touch);           /* area sentuh tetap >= 48 untuk teks pendek ("Ganti") */
+  min-height: var(--size-touch);
+  border-radius: var(--radius-md);
+  font: var(--font-label-md);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* ---------- 4.5 Page Title ---------- */
+
+/* Ukuran mengikuti frame Figma: judul heading/h2, deskripsi caption/md, gap 8 */
+.page-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-title-gap);
+}
+
+.page-title__title {
+  font: var(--font-heading-h2);
+  letter-spacing: var(--tracking-heading-h2);
+}
+
+.page-title__desc {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* Deskripsi kecil body/sm 12 (frame Onboarding) */
+.page-title--desc-sm .page-title__desc {
+  font: var(--font-body-sm);
+}
+
+/* ---------- 4.6 Form Field (Text Field & Password Field) ---------- */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-stack-gap);
+}
+
+.form-field__label {
+  font: var(--font-label-md);
+  color: var(--color-text-default);
+}
+
+.form-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--field-gap);
+  min-height: var(--size-input);
+  padding: 0 var(--field-padding-x);
+  border: var(--border-width-default) solid var(--color-border-edge);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+}
+
+/* Fokus: garis 2px border/focus, tanpa menggeser isi */
+.form-field__control:focus-within {
+  border-color: var(--color-border-focus);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(var(--border-width-focus) * -1);
+}
+
+.form-field__input {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--font-body-md);              /* 14, sesuai frame Figma (design.md: 16) */
+  color: var(--color-text-default);
+  text-overflow: ellipsis;
+}
+
+/* Isi berwarna sekunder (titik sandi di frame gagal & terkunci) */
+.form-field__input--muted {
+  color: var(--color-text-secondary);
+}
+
+.form-field__input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.form-field__input:focus-visible {
+  box-shadow: none;
+}
+
+.form-field__help {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.form-field--password .form-field__control {
+  padding-right: var(--field-password-padding-right);
+}
+
+/* Tombol mata 44×44 di dalam field */
+.form-field__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--field-toggle-size);
+  height: var(--field-toggle-size);
+  border-radius: var(--radius-md);
+}
+
+.form-field__toggle-icon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+/* ---------- 4.7 Checkbox (baris 48, label bisa diketuk) ---------- */
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--checkbox-gap);
+  min-height: var(--size-touch);
+  font: var(--font-body-lg);
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+.checkbox__input {
+  flex: none;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+  border: var(--border-width-checkbox) solid var(--color-border-strong);
+  border-radius: var(--checkbox-radius);
+  background-color: var(--color-bg-surface);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: var(--checkbox-icon-size);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.checkbox__input:checked {
+  border-color: var(--color-bg-primary);
+  background-color: var(--color-bg-primary);
+  background-image: url("../img/icon-check.svg");
+}
+
+/* ---------- 4.8 Alert (komponen Banner) ---------- */
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--banner-gap);
+  padding: var(--banner-padding-y) var(--banner-padding-right) var(--banner-padding-y) var(--banner-padding-left);
+  border-left: var(--border-width-banner) solid;
+  border-radius: var(--radius-lg);
+}
+
+.alert[hidden] {
+  display: none;
+}
+
+.alert--danger {
+  border-left-color: var(--color-status-danger-fg);
+  background-color: var(--color-status-danger-bg);
+}
+
+.alert--success {
+  border-left-color: var(--color-status-success-fg);
+  background-color: var(--color-status-success-bg);
+}
+
+.alert--info {
+  border-left-color: var(--color-status-info-fg);
+  background-color: var(--color-status-info-bg);
+}
+
+.alert__icon {
+  flex: none;
+  width: var(--banner-icon-size);
+  height: var(--banner-icon-size);
+}
+
+.alert__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--banner-text-gap);
+  min-width: 0;
+}
+
+.alert__title {
+  font: var(--font-body-lg-strong);
+  color: var(--color-text-default);
+}
+
+.alert__desc {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 4.9 Avatar (cincin putih 2px) ---------- */
+
+.avatar {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border: var(--border-width-avatar-ring) solid var(--color-bg-surface);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-surface);
+}
+
+.avatar--md {
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+}
+
+.avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 4.10 School Card (kartu sekolah tersimpan) ---------- */
+
+.school-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-md);
+  padding: var(--space-stack-md) var(--space-card-padding);
+  border: var(--border-width-default) solid var(--color-border-edge);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.school-card__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.school-card__name {
+  font: var(--font-body-md-strong);
+  color: var(--color-text-default);
+}
+
+.school-card__meta {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 4.11 Carousel Indicator (hanya visual) ---------- */
+
+.carousel-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--carousel-gap);
+}
+
+.carousel-indicator__dot {
+  display: block;
+  width: var(--carousel-dot-size);
+  height: var(--carousel-dot-size);
+  border-radius: var(--carousel-dot-radius);
+  background-color: var(--color-border-strong);
+}
+
+.carousel-indicator__dot--active {
+  width: var(--carousel-dot-active-width);
+  background-color: var(--color-bg-primary);
+}
+
+
+/* ---------- 4.12 Button: tertiary & danger ---------- */
+
+.btn--tertiary {
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+.btn--tertiary:active:not(:disabled) {
+  background-color: var(--color-bg-primary-subtle);
+}
+
+.btn--danger {
+  background-color: var(--color-bg-danger);
+  color: var(--color-text-on-primary);
+}
+
+.btn--danger:active:not(:disabled) {
+  background-color: var(--color-bg-danger-pressed);
+}
+
+/* ---------- 4.13 Page Title md (gap 4, frame Buat akun) ---------- */
+
+.page-title--md {
+  gap: var(--page-title-md-gap);
+}
+
+/* ---------- 4.14 Form Field: bantuan berikon, error, isi 16, Text Area ---------- */
+
+.form-field__help {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--help-gap);
+}
+
+.form-field__help-icon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  margin-top: 0.125rem;                   /* tengah baris 20 */
+}
+
+/* Bantuan kiri + hitungan karakter kanan */
+.form-field__help--split {
+  justify-content: space-between;
+}
+
+/* Isi 16 (frame Ubah kontak & Text Area) */
+.form-field--lg .form-field__input {
+  font: var(--font-body-lg);
+}
+
+/* State error: garis merah 2px, isi abu, bantuan merah */
+.form-field--error .form-field__control,
+.form-field--error .form-field__control:focus-within {
+  border-color: var(--color-border-danger);
+  outline: var(--border-width-focus) solid var(--color-border-danger);
+  outline-offset: calc(var(--border-width-focus) * -1);
+}
+
+.form-field--error .form-field__input {
+  color: var(--color-text-secondary);
+}
+
+.form-field--error .form-field__help {
+  color: var(--color-text-danger);
+}
+
+/* Text Area 120 */
+.form-field__control--area {
+  align-items: stretch;
+  min-height: var(--size-textarea);
+  padding: var(--spacing-3) var(--field-padding-x);
+}
+
+.form-field__input--area {
+  resize: vertical;
+  font: var(--font-body-lg);
+}
+
+/* ---------- 4.15 Syarat kata sandi ---------- */
+
+.req-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--req-gap);
+}
+
+.req {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.req__icon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  margin-top: 0.125rem;
+}
+
+.req--ok {
+  color: var(--color-text-default);
+}
+
+.req--error {
+  color: var(--color-text-danger);
+}
+
+/* ---------- 4.16 Steps (Langkah x dari 4) ---------- */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--steps-gap);
+}
+
+.steps__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-inline);
+}
+
+.steps__name {
+  font: var(--font-label-md);
+}
+
+.steps__count {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.steps__bar {
+  display: flex;
+  gap: var(--steps-segment-gap);
+}
+
+.steps__segment {
+  flex: 1;
+  height: var(--steps-segment-height);
+  border-radius: var(--steps-segment-radius);
+  background-color: var(--color-border-default);
+}
+
+.steps__segment--done {
+  background-color: var(--color-status-success-solid);
+}
+
+.steps__segment--current {
+  background-color: var(--color-bg-primary);
+}
+
+/* ---------- 4.17 Alert: nada offline, warning, success + tombol tutup ---------- */
+
+.alert--offline {
+  border-left-color: var(--color-bg-inverse);
+  background-color: var(--color-bg-inverse);
+}
+
+.alert--offline .alert__title,
+.alert--offline .alert__desc {
+  color: var(--color-text-inverse);
+}
+
+.alert--warning {
+  border-left-color: var(--color-banner-warning-edge);
+  background-color: var(--color-banner-warning-bg);
+}
+
+.alert--dismissible {
+  padding-right: 0;
+}
+
+.alert__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  margin-block: calc(var(--spacing-3) * -1);   /* area sentuh 48 tanpa menambah tinggi banner */
+  border-radius: var(--radius-md);
+}
+
+.alert__close-icon {
+  width: 1.125rem;                        /* 18 */
+  height: 1.125rem;
+}
+
+/* ---------- 4.18 Section Header ---------- */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-stack-md);
+}
+
+.section-header__title {
+  font: var(--font-heading-h4);
+  letter-spacing: var(--tracking-heading-h4);
+}
+
+.section-header__meta {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* Header dengan link "Ubah": tinggi ikut area sentuh link */
+.section-header .text-link {
+  margin-block: calc((var(--size-touch) - var(--line-height-22)) / -2);
+}
+
+/* ---------- 4.19 List Group & List Item (2 baris) ---------- */
+
+.list-group {
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.list-group > * + * {
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--list-item-gap);
+  width: 100%;
+  min-height: var(--size-list-item);
+  padding: var(--list-item-padding);
+  text-align: left;
+}
+
+/* Baris yang bisa diketuk */
+.list-item--action {
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.list-item--action:active {
+  background-color: var(--color-bg-page);
+}
+
+.list-item--action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.list-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-text-default);
+}
+
+/* Teks: judul di atas, subjudul di bawah (dt diletakkan setelah dd secara visual) */
+.list-item__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--list-item-text-gap);
+  min-width: 0;
+}
+
+dl .list-item__text,
+.list-item__text--reverse {
+  flex-direction: column-reverse;
+}
+
+.list-item__title {
+  font: var(--font-body-lg-strong);
+  color: var(--color-text-default);
+  overflow-wrap: anywhere;
+}
+
+.list-item__sub {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.list-item__trailing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.list-item__meta {
+  font: var(--font-caption-md);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.list-item__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--list-item-chevron);
+  height: var(--list-item-chevron);
+}
+
+.list-item__chevron-icon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+/* Subject Tile 48 (ikon di kotak biru) */
+.subject-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--subject-tile-size);
+  height: var(--subject-tile-size);
+  border-radius: var(--subject-tile-radius);
+  background-color: var(--color-subject-biru-bg);
+}
+
+.subject-tile--md {
+  border-radius: var(--radius-lg);
+}
+
+.subject-tile__icon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.subject-tile--md .subject-tile__icon {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
+/* ---------- 4.20 Catatan berikon (info kecil) ---------- */
+
+.info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--help-gap);
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.info-note__icon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  margin-top: 0.125rem;
+}
+
+/* Checkbox + keterangan di bawahnya */
+.checkbox-field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Beberapa checkbox bertumpuk (sheet lapor) */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tombol ubah data saat offline */
+.text-link:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.profile-head__edit:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.checkbox-field__help {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 4.21 Avatar pengguna (inisial / foto) ---------- */
+
+.avatar--user {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-primary-subtle);
+  color: var(--color-text-primary);
+}
+
+.avatar--lg {
+  width: var(--size-avatar-lg);
+  height: var(--size-avatar-lg);
+  font: var(--font-heading-h2);
+}
+
+.avatar--xl {
+  width: var(--size-avatar-xl);
+  height: var(--size-avatar-xl);
+  font: var(--font-weight-semibold) var(--font-size-28)/var(--line-height-36) var(--font-sans);
+}
+
+/* ---------- 4.22 Avatar Uploader 120 ---------- */
+
+.avatar-uploader {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-uploader);
+  height: var(--size-uploader);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-primary-subtle);
+  font: var(--font-display-lg);
+  color: var(--color-text-primary);
+}
+
+.avatar-uploader--photo {
+  background-color: var(--color-bg-subtle);
+}
+
+.avatar-uploader__img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.avatar-uploader__placeholder {
+  width: 2.5rem;                          /* 40, ikon image di frame "mengunggah" */
+  height: 2.5rem;
+}
+
+.avatar-uploader__badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-uploader-badge);
+  height: var(--size-uploader-badge);
+  border: var(--border-width-avatar-ring) solid var(--color-bg-page);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-primary);
+}
+
+.avatar-uploader__badge-icon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+/* ---------- 4.23 Progress Bar (judul + persen) ---------- */
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  width: 100%;
+}
+
+.progress__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--help-gap);
+}
+
+.progress__title {
+  font: var(--font-label-md);
+}
+
+.progress__count {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.progress__track {
+  display: block;
+  width: 100%;
+  height: var(--size-progress);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-progress-track);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.progress__track::-webkit-progress-bar {
+  border-radius: var(--radius-full);
+  background-color: var(--color-progress-track);
+}
+
+.progress__track::-webkit-progress-value {
+  border-radius: var(--steps-segment-radius);
+  background-color: var(--color-bg-primary);
+  transition: width var(--duration-upload-step) linear;
+}
+
+.progress__track::-moz-progress-bar {
+  border-radius: var(--steps-segment-radius);
+  background-color: var(--color-bg-primary);
+}
+
+/* ---------- 4.24 Bottom Sheet (dialog) ---------- */
+
+.sheet {
+  width: 100%;
+  max-width: var(--layout-page-width);
+  max-height: calc(100% - var(--spacing-8));
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-default);
+  box-shadow: var(--shadow-elevation-2);
+}
+
+.sheet[open] {
+  animation: sheet-in var(--duration-sheet) ease-out;
+}
+
+.sheet::backdrop {
+  background-color: var(--color-overlay);
+}
+
+.sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+  padding: var(--sheet-padding);
+}
+
+.sheet__body--loose {
+  gap: var(--spacing-4);
+}
+
+.sheet__handle {
+  display: block;
+  align-self: center;
+  width: var(--sheet-handle-width);
+  height: var(--sheet-handle-height);
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-strong);
+}
+
+.sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- 4.25 Snackbar ---------- */
+
+.snackbar {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--size-bottomnav) + var(--spacing-3));
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  width: min(var(--snackbar-width), calc(100% - var(--spacing-8)));
+  margin-inline: auto;
+  padding: var(--snackbar-padding);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-elevation-2);
+  animation: fade-in var(--duration-fast) ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.snackbar__icon {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.snackbar__text {
+  flex: 1;
+  min-width: 0;
+  font: var(--font-body-lg);
+}
+
+.snackbar__action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  padding: 0 var(--spacing-3);
+  border-radius: var(--radius-md);
+  font: var(--font-label-md);
+  color: var(--color-bg-accent);
+}
+
+/* ---------- 4.26 Skeleton (memuat) ---------- */
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.skeleton__block {
+  display: block;
+  height: 0.75rem;                        /* 12 */
+  border-radius: var(--steps-segment-radius);
+  background-color: var(--color-skeleton);
+}
+
+.skeleton__block--title {
+  width: 10rem;                           /* 160 × 20 */
+  height: 1.25rem;
+  border-radius: var(--radius-md);
+}
+
+.skeleton__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.skeleton__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+  padding: var(--spacing-4);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.skeleton__row {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.skeleton__row--between {
+  justify-content: space-between;
+}
+
+.skeleton__thumb {
+  flex: none;
+  width: 3.5rem;                          /* 56 × 64 */
+  height: 4rem;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton__col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.skeleton__block--w240 { width: 15rem; max-width: 100%; }
+.skeleton__block--w200 { width: 12.5rem; max-width: 100%; height: 1rem; }
+.skeleton__block--w180 { width: 11.25rem; max-width: 100%; }
+.skeleton__block--w140 { width: 8.75rem; max-width: 100%; }
+.skeleton__block--w120 { width: 7.5rem; max-width: 100%; }
+.skeleton__block--chip { width: 7.5rem; height: 1.25rem; border-radius: 10px; }
+.skeleton__block--w64 { width: 4rem; height: 0.875rem; }
+.skeleton__block--button { height: 2.75rem; border-radius: var(--radius-lg); }
+.skeleton__block--w110 { width: 6.875rem; max-width: 100%; height: 0.875rem; }
+.skeleton__block--w96 { width: 6rem; max-width: 100%; }
+.skeleton__block--w80 { width: 5rem; max-width: 100%; }
+.skeleton__block--h16 { height: 1rem; }
+.skeleton__block--value { width: 4.5rem; height: 1.75rem; border-radius: var(--radius-md); }
+.skeleton__block--bar { height: 0.375rem; border-radius: 3px; }
+.skeleton__block--action { height: var(--size-button); border-radius: var(--radius-lg); }
+
+/* Kotak tile 48 di skeleton lesson card */
+.skeleton__tile {
+  flex: none;
+  width: var(--subject-tile-size);
+  height: var(--subject-tile-size);
+  border-radius: var(--radius-xl);
+}
+
+.lesson-card .skeleton__row {
+  align-items: center;
+}
+
+/* ---------- 4.27 Bottom Nav 84 ---------- */
+
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: var(--size-bottomnav);
+  padding: var(--spacing-1) 0 var(--spacing-2);
+  border-top: var(--border-width-default) solid var(--color-border-default);
+  background-color: var(--color-bg-surface);
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  min-width: 0;
+  padding: var(--spacing-2) 0;
+  font: var(--font-label-md);
+  color: var(--color-text-secondary);
+}
+
+.bottom-nav__item[aria-current="page"] {
+  color: var(--color-text-default);
+}
+
+.bottom-nav__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bottomnav-indicator-width);
+  height: var(--bottomnav-indicator-height);
+  border-radius: var(--bottomnav-indicator-radius);
+}
+
+.bottom-nav__item[aria-current="page"] .bottom-nav__indicator {
+  background-color: var(--color-bg-primary-subtle);
+}
+
+.bottom-nav__icon {
+  width: 1.375rem;                        /* 22 */
+  height: 1.375rem;
+}
+
+.bottom-nav__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ---------- 4.28 Kode OTP (4 kotak angka) ---------- */
+
+.otp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);                /* 14, sesuai frame Figma */
+  text-align: center;
+}
+
+.otp__label {
+  font: var(--font-label-md);
+}
+
+.otp__boxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--otp-gap);
+  min-height: 3.3125rem;                  /* 53: tinggi baris kotak di frame Figma */
+}
+
+/* Kotak 48×48: angka 16 SemiBold. Aktif = garis 2px border/focus */
+.otp__input {
+  width: var(--size-input);
+  height: var(--size-input);
+  padding: 0;
+  border: var(--border-width-default) solid var(--color-border-edge);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+  font: var(--font-body-lg-strong);
+  color: var(--color-text-secondary);
+  text-align: center;
+  caret-color: var(--color-border-focus);
+}
+
+.otp__input:focus {
+  border-color: var(--color-border-focus);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(var(--border-width-focus) * -1);
+}
+
+.otp__input:focus-visible {
+  box-shadow: none;
+}
+
+/* Kode salah atau belum lengkap: garis 2px border/danger */
+.otp--error .otp__input {
+  border-color: var(--color-border-danger);
+  outline: var(--border-width-focus) solid var(--color-border-danger);
+  outline-offset: calc(var(--border-width-focus) * -1);
+}
+
+/* Saat error, kotak aktif tetap biru agar jelas tempat mengetik */
+.otp--error .otp__input:focus {
+  border-color: var(--color-border-focus);
+  outline-color: var(--color-border-focus);
+}
+
+.otp__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--help-gap);
+  font: var(--font-caption-md);
+  color: var(--color-text-danger);
+  text-align: left;
+}
+
+.otp__error-icon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  margin-top: 0.125rem;
+}
+
+.otp__help {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.otp__timer {
+  color: var(--color-text-on-accent);
+  font-variant-numeric: tabular-nums;     /* angka timer tidak bergeser */
+}
+
+/* "Kirim Ulang": area sentuh 48 tanpa menambah tinggi baris */
+.otp__resend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  margin-block: calc((var(--size-touch) - var(--line-height-20)) / -2);
+  border-radius: var(--radius-md);
+  font: inherit;
+  color: var(--color-text-on-accent);
+}
+
+
+/* ---------- 4.29 App Bar beranda (avatar, sapaan, lonceng) ---------- */
+
+.home-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-height: var(--size-appbar);
+  padding: 0 var(--spacing-1) 0 var(--spacing-4);
+  background-color: var(--color-bg-page);
+}
+
+/* Avatar inisial di app bar: bg/accent + body/md-strong (design.md 6.5) */
+.home-bar__avatar {
+  background-color: var(--color-bg-accent);
+  font: var(--font-body-md-strong);
+  color: var(--color-text-on-accent);
+}
+
+.home-bar__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-bar__date {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.home-bar__greeting {
+  overflow: hidden;
+  font: var(--font-heading-h4);
+  letter-spacing: var(--tracking-heading-h4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-bar__bell {
+  position: relative;
+}
+
+/* Counter angka di lonceng: cincin 2px surface */
+.counter {
+  position: absolute;
+  top: var(--spacing-2);
+  left: 1.625rem;                         /* 26 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;                     /* 20 */
+  height: 1.25rem;
+  padding: 0 0.375rem;                    /* 0 6 */
+  border-radius: var(--radius-full);
+  outline: var(--border-width-avatar-ring) solid var(--color-bg-surface);
+  background-color: var(--color-bg-danger);
+  font: var(--font-label-xs);
+  letter-spacing: var(--tracking-label-xs);
+  color: var(--color-text-inverse);
+}
+
+/* ---------- 4.30 Badge status (selalu berikon) ---------- */
+
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-1);
+  height: var(--size-badge);
+  padding: 0 0.625rem 0 var(--spacing-2); /* 0 10 0 8 */
+  border-radius: var(--radius-full);
+  font: var(--font-label-md);
+  white-space: nowrap;
+}
+
+.badge__icon {
+  flex: none;
+  width: 0.875rem;                        /* 14 */
+  height: 0.875rem;
+}
+
+.badge--neutral {
+  background-color: var(--color-status-neutral-bg);
+  color: var(--color-status-neutral-fg);
+}
+
+.badge--success {
+  background-color: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
+}
+
+.badge--warning {
+  background-color: var(--color-status-warning-bg);
+  color: var(--color-status-warning-fg);
+}
+
+.badge--danger {
+  background-color: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+/* ---------- 4.31 Warna mapel: Subject Tile & titik mapel ---------- */
+
+.subject-tile--hijau { background-color: var(--color-subject-hijau-bg); }
+.subject-tile--oranye { background-color: var(--color-subject-oranye-bg); }
+.subject-tile--merah { background-color: var(--color-subject-merah-bg); }
+.subject-tile--ungu { background-color: var(--color-subject-ungu-bg); }
+.subject-tile--toska { background-color: var(--color-subject-toska-bg); }
+.subject-tile--kuning { background-color: var(--color-subject-kuning-bg); }
+.subject-tile--coklat { background-color: var(--color-subject-coklat-bg); }
+
+/* Titik mapel 8px sebelum "Mapel · Guru" */
+.subject-dot {
+  display: inline-block;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  margin-right: 0.375rem;                 /* 6 */
+  border-radius: var(--radius-full);
+  vertical-align: 0.0625rem;
+  background-color: var(--color-subject-biru-fg);
+}
+
+.subject-dot--ungu { background-color: var(--color-subject-ungu-fg); }
+.subject-dot--merah { background-color: var(--color-subject-merah-fg); }
+
+/* ---------- 4.32 Bar progres (stat card & comparison row) ---------- */
+
+/* Lebar isi dari data-persen (diisi script.js ke --persen) */
+.bar {
+  display: block;
+  overflow: hidden;
+  height: 0.375rem;                       /* 6 */
+  border-radius: 3px;
+  background-color: var(--color-progress-track);
+}
+
+.bar--md {
+  height: var(--size-progress);           /* 8 */
+  border-radius: 4px;
+}
+
+.bar__fill {
+  display: block;
+  width: var(--persen, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-chart-self);
+}
+
+.bar__fill--success {
+  background-color: var(--color-status-success-solid);
+}
+
+.bar__fill--compare {
+  background-color: var(--color-chart-compare);
+}
+
+/* ---------- 4.33 Lesson Card & carousel "Pelajaran hari ini" ---------- */
+
+/* Geser horizontal sampai tepi layar; kartu berikutnya mengintip */
+.lesson-carousel {
+  margin-inline: calc(var(--layout-gutter) * -1);
+  padding-inline: var(--layout-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--layout-gutter);
+  scrollbar-width: none;
+}
+
+.lesson-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.lesson-carousel__list,
+.lesson-carousel--static {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+/* Skeleton: tidak bisa digeser */
+.lesson-carousel--static {
+  overflow: hidden;
+}
+
+.lesson-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.875rem;                          /* 14 */
+  width: min(17.5rem, 80vw);              /* 280, di layar 320 jadi 256 */
+  padding: var(--spacing-4);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+  scroll-snap-align: start;
+}
+
+.lesson-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  min-height: var(--size-badge);
+}
+
+.lesson-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;                          /* 6 */
+  min-width: 0;
+  font: var(--font-label-md);
+  color: var(--color-text-secondary);
+}
+
+.lesson-card__icon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+.lesson-card__time {
+  white-space: nowrap;
+}
+
+.lesson-card__subject {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.lesson-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.lesson-card__name {
+  overflow: hidden;
+  font: var(--font-heading-h4);
+  letter-spacing: var(--tracking-heading-h4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-card__teacher {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* Pemisah 1px lalu ruang + info waktu */
+.lesson-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  padding-top: 0.875rem;                  /* 14 */
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.lesson-card__room {
+  font: var(--font-caption-md);
+}
+
+.lesson-card__info {
+  font: var(--font-label-md);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* Pelajaran yang sudah selesai */
+.lesson-card--done {
+  background-color: var(--color-bg-subtle);
+}
+
+.lesson-card--done .subject-tile {
+  opacity: 0.6;
+}
+
+.lesson-card--done .lesson-card__name,
+.lesson-card--done .lesson-card__teacher {
+  color: var(--color-text-secondary);
+}
+
+.lesson-card--done .lesson-card__info {
+  color: var(--color-status-success-fg);
+}
+
+/* ---------- 4.34 Stat Card (Ringkasan semester) ---------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-3);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+  padding: var(--spacing-4);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.stat-card--skeleton {
+  gap: 0.625rem;                          /* 10 */
+}
+
+.stat-card__label,
+.stat-card__note {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;                          /* 6 */
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.stat-card__note--up {
+  gap: var(--spacing-1);
+  color: var(--color-status-success-fg);
+}
+
+/* Label 2 baris (layar 320): ikon tetap sejajar baris pertama */
+.stat-card__label {
+  align-items: flex-start;
+}
+
+.stat-card__label .stat-card__icon {
+  margin-top: 0.125rem;                   /* (20 - 16) / 2 */
+}
+
+.stat-card__icon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+.stat-card__value {
+  font: var(--font-display-sm);
+  letter-spacing: var(--tracking-display-sm);
+}
+
+/* ---------- 4.35 Task Card & Date Tile ---------- */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;                          /* 14 */
+  padding: var(--spacing-4) var(--spacing-4) 0.875rem;
+  border: var(--border-width-default) solid var(--color-border-edge);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.task-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+}
+
+/* Date Tile md 56×64 (sobekan kalender) */
+.date-tile {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 4rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-default);
+}
+
+.date-tile--warning {
+  background-color: var(--color-status-warning-bg);
+  color: var(--color-status-warning-fg);
+}
+
+.date-tile--danger {
+  background-color: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+.date-tile__month {
+  font: var(--font-label-xs);
+  letter-spacing: var(--tracking-label-xs);
+  opacity: 0.8;
+}
+
+.date-tile__day {
+  font: var(--font-display-sm);
+  letter-spacing: var(--tracking-display-sm);
+}
+
+.task-card__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+.task-card__subject {
+  overflow: hidden;
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Judul maksimal 2 baris */
+.task-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font: var(--font-body-lg-strong);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.task-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;                          /* 6 */
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.task-card__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.task-card__icon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+/* Perforasi: garis putus-putus 1.5px (4,4), lalu badge + info waktu (boleh wrap di 320) */
+.task-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  padding-top: 0.875rem;                  /* 14 */
+  background-image: linear-gradient(to right, var(--color-border-edge) 50%, transparent 50%);
+  background-position: top left;
+  background-repeat: repeat-x;
+  background-size: var(--spacing-2) var(--border-width-checkbox);
+}
+
+.task-card__due {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  margin-left: auto;
+  font: var(--font-label-md);
+  color: var(--color-text-secondary);
+}
+
+.task-card__due--warning {
+  color: var(--color-status-warning-fg);
+}
+
+.task-card__due--danger {
+  color: var(--color-text-danger);
+}
+
+/* ---------- 4.36 Segmented (2 opsi, area sentuh 48) ---------- */
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-1);
+  padding: 0 var(--spacing-1);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-subtle);
+}
+
+/* Tombol setinggi 48; kotak opsi 40 digambar oleh ::before */
+.segmented__option {
+  position: relative;
+  isolation: isolate;
+  min-height: var(--size-touch);
+  border-radius: var(--radius-md);
+  font: var(--font-label-md);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.segmented__option::before {
+  content: "";
+  position: absolute;
+  inset: var(--spacing-1) 0;
+  z-index: -1;
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.segmented__option[aria-selected="true"] {
+  color: var(--color-text-default);
+}
+
+.segmented__option[aria-selected="true"]::before {
+  border-color: var(--color-border-edge);
+  background-color: var(--color-bg-surface);
+}
+
+/* ---------- 4.37 Chart Card (Nilai & kehadiran) ---------- */
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;                          /* 14 */
+  padding: var(--spacing-4);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.chart-card--compact {
+  gap: var(--spacing-3);
+}
+
+.chart-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.chart-card__title {
+  font: var(--font-heading-h4);
+  letter-spacing: var(--tracking-heading-h4);
+}
+
+.chart-card__desc {
+  font: var(--font-body-md);
+  color: var(--color-text-secondary);
+}
+
+/* Compare Summary: angka siswa kiri, rata-rata kelas kanan */
+.compare-summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+.compare-summary__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.compare-summary__item--end {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.compare-summary__label {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.compare-summary__value {
+  font: var(--font-display-md);
+  letter-spacing: var(--tracking-display-md);
+}
+
+.compare-summary__value--compare {
+  font: var(--font-heading-h2);
+  letter-spacing: var(--tracking-heading-h2);
+  color: var(--color-text-secondary);
+}
+
+/* Callout primary: satu kalimat kesimpulan */
+.callout {
+  padding: 0.625rem var(--spacing-3);     /* 10 12 */
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary-subtle);
+  font: var(--font-body-md-strong);
+  color: var(--color-text-primary);
+}
+
+/* Legenda: kotak 10 atau garis putus-putus */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1) var(--spacing-4);
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+.chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;                          /* 6 */
+}
+
+.chart-legend__mark {
+  flex: none;
+  width: 0.625rem;                        /* 10 */
+  height: 0.625rem;
+  border-radius: 2px;
+  background-color: var(--color-chart-self);
+}
+
+.chart-legend__mark--compare {
+  background-color: var(--color-chart-compare);
+}
+
+.chart-legend__mark--line {
+  width: var(--spacing-3);
+  height: 0;
+  border-top: var(--border-width-default) dashed var(--color-text-secondary);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* Histogram: plot 204, sumbu 28 dari bawah, batang lebar 40 (tinggi maks 120) */
+.histogram {
+  position: relative;
+}
+
+.histogram__plot {
+  position: relative;
+  display: flex;
+  height: 12.75rem;                       /* 204 */
+}
+
+.histogram__plot::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 1.75rem;                        /* 28 */
+  left: 0;
+  height: var(--border-width-default);
+  background-color: var(--color-chart-grid);
+}
+
+.histogram__col {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+.histogram__count,
+.histogram__range {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.histogram__range {
+  margin-top: var(--spacing-1);
+}
+
+.histogram__bar {
+  width: 2.5rem;                          /* 40 */
+  max-width: 100%;
+  height: calc(7.5rem * var(--rasio, 0)); /* 120 = jumlah terbanyak */
+  border-radius: 4px 4px 0 0;
+  background-color: var(--color-chart-compare);
+}
+
+.histogram__col--self .histogram__count,
+.histogram__col--self .histogram__range {
+  font: var(--font-body-md-strong);
+  color: var(--color-text-primary);
+}
+
+.histogram__col--self .histogram__bar {
+  background-color: var(--color-chart-self);
+}
+
+.histogram__tag {
+  padding: 0.125rem var(--spacing-2);     /* 2 8 */
+  border-radius: var(--radius-md);
+  background-color: var(--color-chart-self);
+  font: var(--font-label-md);
+  color: var(--color-text-on-primary);
+  white-space: nowrap;
+}
+
+/* Garis rata-rata kelas (putus-putus) */
+.histogram__average {
+  position: absolute;
+  top: 0;
+  bottom: 1.75rem;
+  left: var(--persen, 0%);
+  border-left: var(--border-width-default) dashed var(--color-text-secondary);
+}
+
+/* Bar Comparison per mapel: batang horizontal, nilai di ujung batang */
+.bar-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.bar-compare__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;                          /* 6 */
+}
+
+.bar-compare__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  font: var(--font-label-md);
+}
+
+.bar-compare__delta {
+  color: var(--color-status-success-fg);
+}
+
+.bar-compare__delta--down {
+  color: var(--color-status-danger-fg);
+}
+
+/* 100% = lebar baris dikurangi 40 untuk angka */
+.bar-compare__line {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding-right: var(--spacing-10);
+  font: var(--font-caption-md);
+  color: var(--color-text-default);
+}
+
+.bar-compare__line--compare {
+  color: var(--color-text-secondary);
+}
+
+.bar-compare__bar {
+  flex: none;
+  width: var(--persen, 0%);
+  height: 0.625rem;                       /* 10 */
+  border-radius: 3px;
+  background-color: var(--color-chart-self);
+}
+
+.bar-compare__bar--compare {
+  background-color: var(--color-chart-compare);
+}
+
+/* Stacked Bar kehadiran 14px; segmen 0% tidak digambar */
+.stacked-bar {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  height: 0.875rem;                       /* 14 */
+  border-radius: 4px;
+}
+
+.stacked-bar__seg {
+  flex: 0 1 var(--persen, 0%);
+}
+
+.stacked-bar__seg--hadir,
+.attendance-list__swatch--hadir {
+  background-color: var(--color-status-success-solid);
+}
+
+.stacked-bar__seg--izin,
+.attendance-list__swatch--izin {
+  background-color: var(--color-status-info-solid);
+}
+
+.stacked-bar__seg--sakit,
+.attendance-list__swatch--sakit {
+  background-color: var(--color-status-warning-solid);
+}
+
+.attendance-list__swatch--alpa {
+  background-color: var(--color-status-danger-solid);
+}
+
+.attendance-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.attendance-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.attendance-list__swatch {
+  flex: none;
+  width: 0.625rem;                        /* 10 */
+  height: 0.625rem;
+  border-radius: 2px;
+}
+
+.attendance-list__name {
+  flex: 1;
+  min-width: 0;
+  font: var(--font-body-lg);
+}
+
+.attendance-list__value {
+  font: var(--font-label-md);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* Comparison Row: label, persen, lalu bar 8 */
+.compare-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;                          /* 6 */
+}
+
+.compare-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  font: var(--font-label-md);
+}
+
+.compare-row__value {
+  color: var(--color-text-primary);
+}
+
+.compare-row--compare .compare-row__value {
+  color: var(--color-text-secondary);
+}
+
+
+/* ==========================================================================
+   5. STYLE PER HALAMAN
+   ========================================================================== */
+
+/* ---------- 5.1 Splash (splash.html) ---------- */
+
+.splash {
+  --splash-logo-size: 12.5rem;            /* 200 di 320; 228 mulai 375 */
+  --splash-logo-start-scale: 1.6;         /* frame awal: logo 365 ÷ 228 */
+  --splash-scale: 1;                      /* skala proporsional tablet/desktop */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.splash__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--spacing-10);
+}
+
+.splash__center {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash__logo {
+  width: calc(var(--splash-logo-size) * var(--splash-scale));
+  height: calc(var(--splash-logo-size) * var(--splash-scale));
+  animation: splash-logo 1200ms ease-out both;
+}
+
+.splash__version {
+  padding-bottom: calc(4.3125rem * var(--splash-scale));   /* 69: jarak teks versi ke bawah layar 800 */
+  font: var(--font-caption-md);
+  font-size: calc(var(--font-size-14) * var(--splash-scale));
+  line-height: calc(var(--line-height-20) * var(--splash-scale));
+  color: var(--color-text-secondary);
+  text-align: center;
+  animation: splash-version 600ms ease-out 900ms both;
+}
+
+/* Logo samar & besar (frame "Splash / 361") → logo jelas (frame "Splash / 360") */
+@keyframes splash-logo {
+  from {
+    opacity: 0.2;
+    transform: scale(var(--splash-logo-start-scale));
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Teks versi transparan → terlihat */
+@keyframes splash-version {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 5.2 Onboarding (onboarding-1/2/3.html) ---------- */
+
+.onboarding {
+  --onboarding-illustration: 12.5rem;     /* 200 di 320; 240 mulai 375 */
+  --onboarding-footer-x: var(--space-page-x);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.onboarding__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline);
+  padding: var(--spacing-2) var(--layout-gutter) 0;
+}
+
+.onboarding__skip {
+  justify-content: center;
+  min-width: 4.25rem;                     /* 68, lebar Text Link "Lewati" di Figma */
+}
+
+.onboarding__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.onboarding__media {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-section) var(--layout-gutter);
+}
+
+.onboarding__illustration {
+  width: var(--onboarding-illustration);
+  height: var(--onboarding-illustration);
+}
+
+.onboarding__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;                          /* 10, dari frame Figma */
+  padding-bottom: var(--spacing-8);
+}
+
+.onboarding__text {
+  padding: 0 var(--layout-gutter);
+}
+
+.onboarding__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3125rem var(--onboarding-footer-x);   /* 21 atas-bawah, dari frame Figma */
+}
+
+/* Slider onboarding (app.html): 3 slide digeser ke samping, footer tetap */
+.onboarding__track {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.onboarding__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Saat diseret mouse, snap dimatikan dulu supaya geseran halus */
+.onboarding__track--dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.onboarding__slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: 0.625rem;               /* 10, jarak teks ke footer seperti onboarding__body */
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.onboarding__footer--slider {
+  margin-bottom: var(--spacing-8);
+}
+
+.carousel-indicator__dot {
+  transition: width var(--duration-screen) ease, background-color var(--duration-screen) ease;
+}
+
+/* ---------- 5.3 Sambutan (sambutan.html) ---------- */
+
+.welcome {
+  --welcome-logo-size: 12rem;             /* 192 di 320; 224 mulai 375 */
+  --welcome-scale: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.welcome__center {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-section) var(--layout-gutter);
+}
+
+.welcome__logo {
+  width: calc(var(--welcome-logo-size) * var(--welcome-scale));
+  height: calc(var(--welcome-logo-size) * var(--welcome-scale));
+}
+
+.welcome__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  width: 100%;
+  margin-inline: auto;
+  padding: 0 var(--layout-gutter) var(--space-section);
+}
+
+.welcome__help {
+  font: var(--font-caption-md);
+  font-size: calc(var(--font-size-14) * var(--welcome-scale));
+  line-height: calc(var(--line-height-20) * var(--welcome-scale));
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ---------- 5.4 Masuk (masuk*.html) ---------- */
+
+.login {
+  --login-brand-logo: 10rem;
+  display: flex;
+  flex: 1;
+  background-color: var(--color-bg-page);  /* sesuai frame Figma P0 Masuk */
+}
+
+/* Panel kiri hanya tampil mulai 1024px */
+.login__brand {
+  display: none;
+}
+
+.login__brand-logo {
+  width: var(--login-brand-logo);
+  height: var(--login-brand-logo);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-surface);
+}
+
+.login__brand-name {
+  font: var(--font-heading-h1);
+  letter-spacing: var(--tracking-heading-h1);
+  color: var(--color-text-on-primary);
+  text-align: center;
+}
+
+.login__area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.login__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.login__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-form-gap);
+  padding: var(--space-stack-sm) var(--layout-gutter) var(--space-section);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-form-gap);
+}
+
+.login-form--tight {
+  gap: var(--space-form-gap-sm);
+}
+
+.login-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-inline);
+}
+
+.login-form__or {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.login__note {
+  font: var(--font-body-md);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ---------- 5.6 Buat akun P2–P6 & Profil A6 (app.html) ---------- */
+
+/* Kelompok rapat (gap 4): daftar data + link "Ada yang salah?" */
+.stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.stack-tight > .text-link {
+  align-self: flex-start;
+}
+
+.password-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+/* P4: avatar + progres di tengah */
+.photo-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-2) 0;
+}
+
+/* P5: ilustrasi di tengah */
+.permission__art {
+  display: flex;
+  justify-content: center;
+}
+
+.permission__img {
+  width: var(--size-illustration-md);
+  height: var(--size-illustration-md);
+}
+
+/* P6: Empty State "Profil kamu siap" */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-6) var(--spacing-4);
+  text-align: center;
+}
+
+.empty-state__img {
+  width: var(--size-illustration-sm);
+  height: var(--size-illustration-sm);
+  margin-bottom: var(--spacing-2);
+}
+
+.empty-state__title {
+  font: var(--font-heading-h4);
+  letter-spacing: var(--tracking-heading-h4);
+}
+
+.empty-state__desc {
+  margin-bottom: var(--spacing-2);
+  font: var(--font-body-lg);
+  color: var(--color-text-secondary);
+}
+
+.empty-state__desc:last-child {
+  margin-bottom: 0;
+}
+
+/* P6: kartu profil */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.profile-card__text,
+.profile-head__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+.profile-card__name {
+  font: var(--font-heading-h4);
+}
+
+.profile-card__meta,
+.profile-head__meta {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* A6: kepala profil */
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.profile-head__avatar {
+  position: relative;
+  flex: none;
+}
+
+/* Tombol pensil 23 di pojok avatar, area sentuh 44 */
+.profile-head__edit {
+  position: absolute;
+  right: -0.75rem;
+  bottom: -0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border-radius: var(--radius-full);
+}
+
+.profile-head__edit-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-avatar-edit);
+  height: var(--size-avatar-edit);
+  border: 1.5px solid var(--color-bg-surface);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-primary-subtle);
+}
+
+.profile-head__edit-icon {
+  width: 0.875rem;                        /* 14 */
+  height: 0.875rem;
+}
+
+.profile-head__name {
+  font: var(--font-heading-h3);
+  letter-spacing: var(--tracking-heading-h3);
+}
+
+/* A6: tombol Keluar + versi */
+.profile-logout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.profile-logout__version {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 5.7 Beranda siswa & Nilai kehadiran (app.html) ---------- */
+
+.home {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-screen-section);       /* 28 antar section */
+  padding: var(--content-padding-top) var(--layout-gutter) var(--space-screen-section);
+}
+
+.home__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
+}
+
+.home__dots {
+  justify-content: center;
+  margin-top: var(--spacing-1);
+}
+
+.detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-1) var(--layout-gutter) var(--spacing-8);
+}
+
+.detail__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.detail__note {
+  font: var(--font-caption-md);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 5.5 Daftar halaman (index.html, untuk review) ---------- */
+
+.index {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--spacing-10) var(--layout-gutter);
+}
+
+.index__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+}
+
+.index__title {
+  font: var(--font-heading-h1);
+  letter-spacing: var(--tracking-heading-h1);
+}
+
+.index__desc {
+  font: var(--font-body-md);
+  color: var(--color-text-secondary);
+}
+
+.index__list {
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+}
+
+.index__item + .index__item {
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.index__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-stack-xs) var(--space-stack-md);
+  min-height: var(--size-list-item);
+  padding: var(--space-stack-md) var(--space-card-padding);
+}
+
+.index__name {
+  font: var(--font-body-lg-strong);
+}
+
+.index__file {
+  font: var(--font-caption-md);
+  color: var(--color-text-primary);
+}
+
+
+/* ==========================================================================
+   6. MEDIA QUERIES (kecil → besar)
+   ========================================================================== */
+
+/* ---------- ≥ 375px: lebar frame desain (paling mirip desain) ---------- */
+@media (min-width: 375px) {
+  .splash {
+    --splash-logo-size: 14.25rem;         /* 228 */
+  }
+
+  .onboarding {
+    --onboarding-illustration: 15rem;     /* 240 */
+    --onboarding-footer-x: 1.75rem;       /* 28 */
+  }
+
+  .welcome {
+    --welcome-logo-size: 14rem;           /* 224 */
+  }
+}
+
+/* ---------- ≥ 425px: HP besar ---------- */
+@media (min-width: 425px) {
+  :root {
+    --layout-gutter: var(--spacing-6);
+  }
+
+  .onboarding {
+    --onboarding-illustration: 16rem;
+  }
+
+  .welcome__actions {
+    max-width: var(--layout-card-width);
+  }
+}
+
+/* ---------- ≥ 768px: tablet ---------- */
+@media (min-width: 768px) {
+  :root {
+    --layout-gutter: var(--spacing-8);
+  }
+
+  .splash {
+    --splash-scale: 1.25;
+  }
+
+  .welcome {
+    --welcome-scale: 1.25;
+  }
+
+  .onboarding {
+    --onboarding-illustration: 20rem;
+    --onboarding-footer-x: var(--layout-gutter);
+    max-width: 40rem;
+  }
+
+  /* Buat akun & Profil: kolom di tengah, sisi kiri-kanan abu */
+  .app-screen--app {
+    background-color: var(--color-bg-subtle);
+  }
+
+  .app-page {
+    max-width: var(--layout-page-width);
+    border-inline: var(--border-width-default) solid var(--color-border-default);
+  }
+
+  .app-page--wide {
+    max-width: var(--layout-page-wide);
+  }
+
+  .app-page .home,
+  .app-page .detail,
+  .app-page .app-page__content,
+  .app-page .action-bar {
+    --layout-gutter: var(--spacing-6);
+  }
+
+  /* Masuk: kartu di tengah, lebar ±480px. Isi kartu tetap bg/page seperti di HP */
+  .login {
+    background-color: var(--color-bg-subtle);
+  }
+
+  .login__area {
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-10) var(--layout-gutter);
+  }
+
+  .login__panel {
+    max-width: var(--layout-card-width);
+    border: var(--border-width-default) solid var(--color-border-default);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-bg-page);
+  }
+
+  .login__content {
+    padding: var(--space-stack-sm) var(--spacing-6) var(--spacing-6);
+  }
+}
+
+/* ---------- ≥ 1024px: laptop, 2 kolom ---------- */
+@media (min-width: 1024px) {
+  /* Onboarding: ilustrasi kiri, teks kanan */
+  .onboarding {
+    --onboarding-illustration: 22.5rem;
+    --onboarding-footer-x: 0;
+    --onboarding-gap: var(--spacing-12);
+    max-width: 64rem;
+  }
+
+  .onboarding__main {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--onboarding-gap);
+    padding: 0 var(--layout-gutter) var(--spacing-10);
+  }
+
+  .onboarding__media {
+    flex: 1 1 0;
+    padding: 0;
+  }
+
+  .onboarding__body {
+    flex: 1 1 0;
+    gap: var(--space-section);
+    padding-bottom: 0;
+  }
+
+  .onboarding__text {
+    padding: 0;
+  }
+
+  .onboarding__footer {
+    padding-block: 0;
+  }
+
+  /* Slider: tiap slide 2 kolom; slider + footer di tengah layar,
+     footer sejajar kolom kanan ((lebar + gap) ÷ 2) */
+  .onboarding__track {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+
+  .onboarding__slide {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--onboarding-gap);
+    padding: 0 var(--layout-gutter);
+  }
+
+  .onboarding__slide .onboarding__text {
+    flex: 1 1 0;
+  }
+
+  .onboarding__footer--slider {
+    margin-bottom: auto;
+    padding: var(--space-section) var(--layout-gutter) var(--spacing-10) calc((100% + var(--onboarding-gap)) / 2);
+  }
+
+  /* Masuk: panel kiri warna primary (tetap terlihat saat form discroll), form di kanan */
+  .login__brand {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    display: flex;
+    flex: 1 1 50%;
+    flex-direction: column;
+    height: 100vh;
+    height: 100svh;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-section);
+    padding: var(--spacing-10);
+    background-color: var(--color-bg-primary);
+  }
+
+  .login__area {
+    flex: 1 1 50%;
+  }
+}
+
+/* ---------- ≥ 1280px: desktop ---------- */
+@media (min-width: 1280px) {
+  :root {
+    --layout-gutter: var(--spacing-10);
+  }
+
+  .splash {
+    --splash-scale: 1.4;
+  }
+
+  .welcome {
+    --welcome-scale: 1.4;
+  }
+
+  .onboarding {
+    --onboarding-illustration: 25rem;
+    --onboarding-gap: var(--spacing-16);
+    max-width: 72rem;
+  }
+
+  .login {
+    --login-brand-logo: 12rem;
+  }
+}
+
+/* ---------- ≥ 1440px: desktop lebar ---------- */
+@media (min-width: 1440px) {
+  .splash {
+    --splash-scale: 1.5;
+  }
+
+  .welcome {
+    --welcome-scale: 1.5;
+  }
+
+  .onboarding {
+    --onboarding-illustration: 27.5rem;
+    max-width: 80rem;
+  }
+
+  .login {
+    --login-brand-logo: 14rem;
+  }
+
+  .login__area {
+    flex-basis: 45%;
+  }
+
+  .login__brand {
+    flex-basis: 55%;
+  }
+}
+
+/* ---------- ≥ 1920px: layar sangat lebar ---------- */
+@media (min-width: 1920px) {
+  :root {
+    --layout-gutter: var(--spacing-16);
+  }
+
+  .splash {
+    --splash-scale: 1.6;
+  }
+
+  .welcome {
+    --welcome-scale: 1.6;
+  }
+
+  .onboarding {
+    --onboarding-illustration: 32rem;
+    max-width: 96rem;
+  }
+
+  .login {
+    --login-brand-logo: 16rem;
+  }
+}
+
+/* ---------- Aksesibilitas: kurangi gerak ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .splash__logo,
+  .splash__version,
+  .app-screen,
+  .sheet[open],
+  .snackbar {
+    animation: none;
+  }
+
+  .progress__track::-webkit-progress-value {
+    transition: none;
+  }
+
+  .carousel-indicator__dot {
+    transition: none;
+  }
+}
