@@ -1,0 +1,25 @@
+<svg width="300" height="220" viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0V220M37.5 0V220M75 0V220M150 0V220M187.5 0V220M225 0V220M262.5 0V220M300 0V220M0 0H300M0 20H300M0 40H300M0 60H300M0 80H300M0 100H300M0 140H300M0 160H300M0 180H300M0 200H300M0 220H300" stroke="#E2E5EA"/>
+<path d="M0 120H296M112.5 220V4" stroke="#4B5563" stroke-width="1.5"/>
+<path d="M290 115L296 120L290 125M107.5 10L112.5 4L117.5 10" stroke="#4B5563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M37.5 20Q150 380 262.5 20" stroke="#3443D6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 200V120M112.5 200H150" stroke="#4B5563" stroke-dasharray="4 4"/>
+<circle cx="75" cy="120" r="4" fill="#3443D6"/>
+<circle cx="225" cy="120" r="4" fill="#3443D6"/>
+<circle cx="112.5" cy="180" r="4" fill="#3443D6"/>
+<circle cx="150" cy="200" r="4.5" fill="#3443D6"/>
+<g font-family="'DM Sans', Arial, sans-serif" font-size="11" fill="#4B5563">
+<text x="33" y="135" text-anchor="middle">−2</text>
+<text x="71" y="135" text-anchor="middle">−1</text>
+<text x="150" y="112" text-anchor="middle">1</text>
+<text x="187.5" y="135" text-anchor="middle">2</text>
+<text x="229" y="135" text-anchor="middle">3</text>
+<text x="262.5" y="135" text-anchor="middle">4</text>
+<text x="105" y="84" text-anchor="end">2</text>
+<text x="105" y="44" text-anchor="end">4</text>
+<text x="105" y="164" text-anchor="end">−2</text>
+<text x="105" y="204" text-anchor="end">−4</text>
+<text x="290" y="108" text-anchor="end" font-style="italic">x</text>
+<text x="122" y="14" font-style="italic">y</text>
+</g>
+</svg>

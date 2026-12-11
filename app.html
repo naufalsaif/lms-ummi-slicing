@@ -951,7 +951,7 @@
           <section class="home__section" aria-labelledby="judul-tugas">
             <div class="section-header">
               <h2 class="section-header__title" id="judul-tugas">Tugas aktif</h2>
-              <button class="text-link" type="button" data-ada-isi>Lihat semua</button>
+              <button class="text-link" type="button" data-ada-isi data-go="tugas">Lihat semua</button>
             </div>
 
             <ul class="task-list" data-ada-isi>
@@ -1067,7 +1067,7 @@
             </div>
             <ul class="list-group">
               <li>
-                <button class="list-item list-item--action" type="button">
+                <button class="list-item list-item--action" type="button" data-go="mapel">
                   <span class="subject-tile subject-tile--md"><img class="subject-tile__icon" src="assets/img/icon-tile-calculator.svg" width="24" height="24" alt=""></span>
                   <span class="list-item__text">
                     <span class="list-item__title">Matematika</span>
@@ -1199,11 +1199,11 @@
           <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-beranda-aktif.svg" width="22" height="22" alt=""></span>
           <span class="bottom-nav__label">Beranda</span>
         </button>
-        <button class="bottom-nav__item" type="button">
+        <button class="bottom-nav__item" type="button" data-go="mapel">
           <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-kelas.svg" width="22" height="22" alt=""></span>
           <span class="bottom-nav__label">Kelas</span>
         </button>
-        <button class="bottom-nav__item" type="button">
+        <button class="bottom-nav__item" type="button" data-go="tugas">
           <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-tugas.svg" width="22" height="22" alt=""></span>
           <span class="bottom-nav__label">Tugas</span>
         </button>
@@ -1411,6 +1411,1313 @@
         </div>
 
         <p class="detail__note">Data diperbarui setiap guru memasukkan nilai atau absensi. Terakhir 3 Des 2026, 15.20.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tugas (B8) ================= -->
+
+  <!-- Tab akar "Tugas": Aktif / Selesai / Terlambat. Memuat, kosong, dan offline diatur script.js -->
+  <section class="app-screen app-screen--app" data-screen="tugas" data-title="Tugas · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <!-- Layar akar tab tidak punya tombol kembali (design.md bagian 8) -->
+      <header class="app-bar">
+        <h1 class="app-bar__title">Tugas</h1>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Status tugas">
+        <button class="tabs__tab" type="button" role="tab" id="tab-tugas-aktif" aria-controls="panel-tugas-aktif" aria-selected="true" data-tab="aktif">Aktif</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-tugas-selesai" aria-controls="panel-tugas-selesai" aria-selected="false" tabindex="-1" data-tab="selesai">Selesai</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-tugas-terlambat" aria-controls="panel-tugas-terlambat" aria-selected="false" tabindex="-1" data-tab="terlambat">Terlambat</button>
+      </div>
+
+      <div class="task-feed">
+        <!-- Memuat -->
+        <div class="skeleton task-feed__skeleton" role="status" aria-label="Memuat tugas" data-tugas-memuat hidden>
+          <div class="skeleton__card">
+            <div class="skeleton__row">
+              <span class="skeleton__block skeleton__thumb"></span>
+              <div class="skeleton__col">
+                <span class="skeleton__block skeleton__block--w140"></span>
+                <span class="skeleton__block skeleton__block--w200"></span>
+                <span class="skeleton__block skeleton__block--w120"></span>
+              </div>
+            </div>
+            <div class="skeleton__row skeleton__row--between">
+              <span class="skeleton__block skeleton__block--chip"></span>
+              <span class="skeleton__block skeleton__block--w64"></span>
+            </div>
+            <span class="skeleton__block skeleton__block--button"></span>
+          </div>
+          <div class="skeleton__card">
+            <div class="skeleton__row">
+              <span class="skeleton__block skeleton__thumb"></span>
+              <div class="skeleton__col">
+                <span class="skeleton__block skeleton__block--w140"></span>
+                <span class="skeleton__block skeleton__block--w200"></span>
+                <span class="skeleton__block skeleton__block--w120"></span>
+              </div>
+            </div>
+            <div class="skeleton__row skeleton__row--between">
+              <span class="skeleton__block skeleton__block--chip"></span>
+              <span class="skeleton__block skeleton__block--w64"></span>
+            </div>
+            <span class="skeleton__block skeleton__block--button"></span>
+          </div>
+          <div class="skeleton__card">
+            <div class="skeleton__row">
+              <span class="skeleton__block skeleton__thumb"></span>
+              <div class="skeleton__col">
+                <span class="skeleton__block skeleton__block--w140"></span>
+                <span class="skeleton__block skeleton__block--w200"></span>
+                <span class="skeleton__block skeleton__block--w120"></span>
+              </div>
+            </div>
+            <div class="skeleton__row skeleton__row--between">
+              <span class="skeleton__block skeleton__block--chip"></span>
+              <span class="skeleton__block skeleton__block--w64"></span>
+            </div>
+            <span class="skeleton__block skeleton__block--button"></span>
+          </div>
+        </div>
+
+        <!-- Tab Aktif -->
+        <div class="task-feed__panel" role="tabpanel" id="panel-tugas-aktif" aria-labelledby="tab-tugas-aktif" data-panel="aktif">
+          <div class="task-feed__banner" data-ada-isi>
+            <div class="alert alert--warning" data-tugas-tenggat>
+              <img class="alert__icon" src="assets/img/icon-triangle-alert.svg" width="22" height="22" alt="">
+              <div class="alert__body">
+                <p class="alert__title">Tenggat hari ini</p>
+                <p class="alert__desc">Latihan parabola, pukul 23.59.</p>
+              </div>
+            </div>
+            <div class="alert alert--offline" role="status" data-tugas-offline hidden>
+              <img class="alert__icon" src="assets/img/icon-wifi-off.svg" width="22" height="22" alt="">
+              <div class="alert__body">
+                <p class="alert__title">Kamu sedang offline</p>
+                <p class="alert__desc">Tugas tetap bisa dibaca. Jawaban dikirim otomatis saat online.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-feed__group" data-ada-isi>
+            <h2 class="day-divider">Hari ini · Rabu, 9 Des</h2>
+            <ul class="task-rows">
+              <li>
+                <button class="task-row" type="button" data-go="detail-tugas/tenggat-dekat">
+                  <span class="date-tile date-tile--sm date-tile--warning"><span class="date-tile__month">DES</span><span class="date-tile__day">9</span></span>
+                  <span class="task-row__info">
+                    <span class="task-row__title">Latihan parabola</span>
+                    <span class="task-row__meta">Matematika · 23.59</span>
+                  </span>
+                  <span class="badge badge--warning"><img class="badge__icon" src="assets/img/icon-badge-calendar-clock.svg" width="14" height="14" alt="">Hari ini</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="task-feed__group" data-ada-isi>
+            <h2 class="day-divider">Besok · Kamis, 10 Des</h2>
+            <ul class="task-rows">
+              <li>
+                <button class="task-row" type="button" data-go="detail-tugas">
+                  <span class="date-tile date-tile--sm"><span class="date-tile__month">DES</span><span class="date-tile__day">10</span></span>
+                  <span class="task-row__info">
+                    <span class="task-row__title">Program if-else</span>
+                    <span class="task-row__meta">Pemrograman Dasar · 23.59</span>
+                  </span>
+                  <span class="badge badge--neutral"><img class="badge__icon" src="assets/img/icon-badge-clock.svg" width="14" height="14" alt="">Belum</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Saat offline hanya tugas yang sudah tersimpan di HP yang tampil (frame B8-5) -->
+          <div class="task-feed__group" data-ada-isi data-perlu-online>
+            <h2 class="day-divider">Minggu ini · Jumat, 11 Des</h2>
+            <ul class="task-rows">
+              <li>
+                <button class="task-row" type="button" data-go="detail-kuis">
+                  <span class="date-tile date-tile--sm"><span class="date-tile__month">DES</span><span class="date-tile__day">11</span></span>
+                  <span class="task-row__info">
+                    <span class="task-row__title">Kuis parabola</span>
+                    <span class="task-row__meta">Matematika · Kuis</span>
+                  </span>
+                  <span class="badge badge--neutral"><img class="badge__icon" src="assets/img/icon-badge-clock.svg" width="14" height="14" alt="">Belum</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="task-feed__group" data-ada-isi data-perlu-online>
+            <h2 class="day-divider">Minggu depan · Senin, 14 Des</h2>
+            <ul class="task-rows">
+              <li>
+                <button class="task-row" type="button" data-go="detail-ujian">
+                  <span class="date-tile date-tile--sm"><span class="date-tile__month">DES</span><span class="date-tile__day">14</span></span>
+                  <span class="task-row__info">
+                    <span class="task-row__title">Ujian semester</span>
+                    <span class="task-row__meta">Matematika · Ujian · 07.30</span>
+                  </span>
+                  <span class="badge badge--danger"><img class="badge__icon" src="assets/img/icon-badge-alert.svg" width="14" height="14" alt="">Ujian</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kosong (frame B8-3) -->
+          <div class="empty-state task-feed__empty" data-kosong hidden>
+            <img class="empty-state__img" src="assets/img/ilustrasi-semua-beres.svg" width="160" height="160" alt="">
+            <h2 class="empty-state__title">Semua tugas beres!</h2>
+            <p class="empty-state__desc">Belum ada tugas baru. Istirahat dulu, nanti kami kabari.</p>
+            <button class="btn btn--secondary" type="button" data-pilih-tab="selesai">Lihat tugas selesai</button>
+          </div>
+        </div>
+
+        <!-- Tab Selesai -->
+        <div class="task-feed__panel" role="tabpanel" id="panel-tugas-selesai" aria-labelledby="tab-tugas-selesai" data-panel="selesai" hidden>
+          <div class="task-feed__group">
+            <h2 class="day-divider">Senin, 7 Des</h2>
+            <ul class="task-rows">
+              <li>
+                <button class="task-row" type="button" data-go="detail-tugas/dikumpulkan">
+                  <span class="date-tile date-tile--sm date-tile--info"><span class="date-tile__month">DES</span><span class="date-tile__day">7</span></span>
+                  <span class="task-row__info">
+                    <span class="task-row__title">Flowchart login</span>
+                    <span class="task-row__meta">Pemrograman Dasar</span>
+                  </span>
+                  <span class="badge badge--info"><img class="badge__icon" src="assets/img/icon-badge-info.svg" width="14" height="14" alt="">Dikumpulkan</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="task-feed__group">
+            <h2 class="day-divider">Jumat, 4 Des</h2>
+            <ul class="task-rows">
+              <li>
+                <button class="task-row" type="button" data-go="detail-tugas/dinilai">
+                  <span class="date-tile date-tile--sm date-tile--success"><span class="date-tile__month">DES</span><span class="date-tile__day">4</span></span>
+                  <span class="task-row__info">
+                    <span class="task-row__title">Report text</span>
+                    <span class="task-row__meta">Bahasa Inggris · 1 catatan</span>
+                  </span>
+                  <span class="badge badge--success"><img class="badge__icon" src="assets/img/icon-badge-check.svg" width="14" height="14" alt=""><span class="sr-only">Nilai </span>88</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="task-feed__group">
+            <h2 class="day-divider">Senin, 30 Nov</h2>
+            <ul class="task-rows">
+              <li>
+                <!-- TODO: hasil kuis "Bilangan berpangkat" belum ada desainnya -->
+                <button class="task-row" type="button">
+                  <span class="date-tile date-tile--sm date-tile--success"><span class="date-tile__month">NOV</span><span class="date-tile__day">30</span></span>
+                  <span class="task-row__info">
+                    <span class="task-row__title">Bilangan berpangkat</span>
+                    <span class="task-row__meta">Matematika · Kuis · Modul 1</span>
+                  </span>
+                  <span class="badge badge--success"><img class="badge__icon" src="assets/img/icon-badge-check.svg" width="14" height="14" alt=""><span class="sr-only">Nilai </span>86</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab Terlambat -->
+        <div class="task-feed__panel" role="tabpanel" id="panel-tugas-terlambat" aria-labelledby="tab-tugas-terlambat" data-panel="terlambat" hidden>
+          <div class="task-feed__group">
+            <h2 class="day-divider">Senin, 7 Des</h2>
+            <ul class="task-rows">
+              <li>
+                <button class="task-row" type="button" data-go="detail-tugas/terlambat">
+                  <span class="date-tile date-tile--sm date-tile--danger"><span class="date-tile__month">DES</span><span class="date-tile__day">7</span></span>
+                  <span class="task-row__info">
+                    <span class="task-row__title">Teks eksposisi</span>
+                    <span class="task-row__meta">Bahasa Indonesia</span>
+                  </span>
+                  <span class="badge badge--danger"><img class="badge__icon" src="assets/img/icon-badge-alert.svg" width="14" height="14" alt="">Terlambat</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Menu utama">
+        <button class="bottom-nav__item" type="button" data-go="beranda">
+          <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-beranda.svg" width="22" height="22" alt=""></span>
+          <span class="bottom-nav__label">Beranda</span>
+        </button>
+        <button class="bottom-nav__item" type="button" data-go="mapel">
+          <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-kelas.svg" width="22" height="22" alt=""></span>
+          <span class="bottom-nav__label">Kelas</span>
+        </button>
+        <button class="bottom-nav__item" type="button" aria-current="page">
+          <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-tugas-aktif.svg" width="22" height="22" alt=""></span>
+          <span class="bottom-nav__label">Tugas</span>
+        </button>
+        <button class="bottom-nav__item" type="button" data-go="profil">
+          <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-profil-nonaktif.svg" width="22" height="22" alt=""></span>
+          <span class="bottom-nav__label">Profil Saya</span>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= Halaman mapel / tab Tugas (B5-4) ================= -->
+
+  <section class="app-screen app-screen--app" data-screen="mapel" data-title="Matematika · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <header class="app-bar">
+        <button class="icon-btn" type="button" data-kembali aria-label="Kembali">
+          <img class="icon-btn__icon" src="assets/img/icon-arrow-left.svg" width="24" height="24" alt="">
+        </button>
+        <h1 class="app-bar__title">Kelas</h1>
+      </header>
+
+      <div class="app-page__content">
+        <div class="subject-head">
+          <span class="subject-tile subject-tile--lg"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-calculator.svg" width="28" height="28" alt=""></span>
+          <div class="page-title page-title--detail">
+            <p class="page-title__meta">Umum · Kelas XI</p>
+            <h2 class="page-title__title">Matematika</h2>
+            <p class="page-title__desc">Bu Rina Hartati · Senin, 07.00–08.30</p>
+          </div>
+        </div>
+
+        <section class="section" aria-labelledby="mapel-progres">
+          <div class="section-header">
+            <h3 class="section-header__title" id="mapel-progres">Progres belajar</h3>
+          </div>
+          <div class="progress">
+            <div class="progress__header">
+              <span class="progress__title" id="mapel-modul">2 dari 12 modul selesai</span>
+              <span class="progress__count">20%</span>
+            </div>
+            <progress class="progress__track" max="12" value="2" aria-labelledby="mapel-modul">20%</progress>
+          </div>
+          <p class="detail-text">Terakhir: Modul 3 · Grafik parabola, berhenti di 12.40</p>
+          <!-- TODO: pemutar materi (B6) belum di-slicing -->
+          <button class="btn btn--primary btn--block" type="button">Lanjutkan</button>
+        </section>
+
+        <!-- TODO: isi tab Modul dan Diskusi belum ada di daftar slicing -->
+        <div class="tabs" role="tablist" aria-label="Isi kelas">
+          <button class="tabs__tab" type="button" role="tab" id="tab-mapel-modul" aria-selected="false" tabindex="-1">Modul</button>
+          <button class="tabs__tab" type="button" role="tab" id="tab-mapel-tugas" aria-controls="panel-mapel-tugas" aria-selected="true">Tugas</button>
+          <button class="tabs__tab" type="button" role="tab" id="tab-mapel-diskusi" aria-selected="false" tabindex="-1">Diskusi</button>
+        </div>
+
+        <div role="tabpanel" id="panel-mapel-tugas" aria-labelledby="tab-mapel-tugas">
+          <ul class="list-group">
+            <li>
+              <button class="task-row" type="button" data-go="detail-tugas/tenggat-dekat">
+                <span class="date-tile date-tile--sm date-tile--warning"><span class="date-tile__month">DES</span><span class="date-tile__day">9</span></span>
+                <span class="task-row__info">
+                  <span class="task-row__title">Latihan parabola</span>
+                  <span class="task-row__meta">Tugas · 23.59</span>
+                </span>
+                <span class="badge badge--warning"><img class="badge__icon" src="assets/img/icon-badge-calendar-clock.svg" width="14" height="14" alt="">Hari ini</span>
+              </button>
+            </li>
+            <li>
+              <button class="task-row" type="button" data-go="detail-kuis">
+                <span class="date-tile date-tile--sm"><span class="date-tile__month">DES</span><span class="date-tile__day">11</span></span>
+                <span class="task-row__info">
+                  <span class="task-row__title">Kuis parabola</span>
+                  <span class="task-row__meta">Kuis · 10 soal</span>
+                </span>
+                <span class="badge badge--neutral"><img class="badge__icon" src="assets/img/icon-badge-clock.svg" width="14" height="14" alt="">Belum</span>
+              </button>
+            </li>
+            <li>
+              <button class="task-row" type="button" data-go="detail-ujian">
+                <span class="date-tile date-tile--sm"><span class="date-tile__month">DES</span><span class="date-tile__day">14</span></span>
+                <span class="task-row__info">
+                  <span class="task-row__title">Ujian semester</span>
+                  <span class="task-row__meta">Ujian · 07.30</span>
+                </span>
+                <span class="badge badge--danger"><img class="badge__icon" src="assets/img/icon-badge-alert.svg" width="14" height="14" alt="">Ujian</span>
+              </button>
+            </li>
+            <li>
+              <!-- TODO: hasil kuis "Bilangan berpangkat" belum ada desainnya -->
+              <button class="task-row" type="button">
+                <span class="date-tile date-tile--sm date-tile--success"><span class="date-tile__month">NOV</span><span class="date-tile__day">30</span></span>
+                <span class="task-row__info">
+                  <span class="task-row__title">Bilangan berpangkat</span>
+                  <span class="task-row__meta">Kuis · Modul 1</span>
+                </span>
+                <span class="badge badge--success"><img class="badge__icon" src="assets/img/icon-badge-check.svg" width="14" height="14" alt=""><span class="sr-only">Nilai </span>86</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Menu utama">
+        <button class="bottom-nav__item" type="button" data-go="beranda">
+          <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-beranda.svg" width="22" height="22" alt=""></span>
+          <span class="bottom-nav__label">Beranda</span>
+        </button>
+        <button class="bottom-nav__item" type="button" aria-current="page">
+          <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-kelas-aktif.svg" width="22" height="22" alt=""></span>
+          <span class="bottom-nav__label">Kelas</span>
+        </button>
+        <button class="bottom-nav__item" type="button" data-go="tugas">
+          <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-tugas.svg" width="22" height="22" alt=""></span>
+          <span class="bottom-nav__label">Tugas</span>
+        </button>
+        <button class="bottom-nav__item" type="button" data-go="profil">
+          <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-profil-nonaktif.svg" width="22" height="22" alt=""></span>
+          <span class="bottom-nav__label">Profil Saya</span>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= Detail tugas (B9-1 s.d. B9-5, B10-3) ================= -->
+
+  <!-- Satu blok per keadaan (data-varian). Blok dipilih script.js dari #detail-tugas/<keadaan> -->
+  <section class="app-screen app-screen--app" data-screen="detail-tugas" data-title="Detail tugas · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <header class="app-bar">
+        <button class="icon-btn" type="button" data-kembali aria-label="Kembali">
+          <img class="icon-btn__icon" src="assets/img/icon-arrow-left.svg" width="24" height="24" alt="">
+        </button>
+        <h1 class="app-bar__title">Detail tugas</h1>
+      </header>
+
+      <!-- B9-1 Belum dikumpulkan -->
+      <div class="app-page__body" data-varian="belum">
+        <div class="app-page__content">
+          <div class="subject-head">
+            <span class="subject-tile subject-tile--lg subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-code.svg" width="28" height="28" alt=""></span>
+            <div class="page-title page-title--detail">
+              <p class="page-title__meta">Pemrograman Dasar · Pak Yoga</p>
+              <h2 class="page-title__title">Program if-else</h2>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="dt1-tenggat">
+            <div class="section-header"><h3 class="section-header__title" id="dt1-tenggat">Tenggat</h3></div>
+            <div class="deadline">
+              <span class="date-tile"><span class="date-tile__month">DES</span><span class="date-tile__day">10</span></span>
+              <div class="deadline__info">
+                <p class="deadline__time">Kamis, 10 Des, 23.59</p>
+                <p class="deadline__note">Sisa 1 hari</p>
+                <span class="badge badge--neutral"><img class="badge__icon" src="assets/img/icon-badge-clock.svg" width="14" height="14" alt="">Belum dikumpulkan</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="dt1-instruksi">
+            <div class="section-header"><h3 class="section-header__title" id="dt1-instruksi">Instruksi</h3></div>
+            <p class="detail-text">Buat program Python yang mengubah nilai angka menjadi nilai huruf dengan if, elif, dan else. Kumpulkan kode dan tangkapan layar hasilnya dalam satu file PDF.</p>
+          </section>
+
+          <section class="section" aria-labelledby="dt1-lampiran">
+            <div class="section-header"><h3 class="section-header__title" id="dt1-lampiran">Lampiran dari guru</h3></div>
+            <!-- TODO: pratinjau file belum ada desainnya -->
+            <ul class="list-group">
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-lampiran-file-hijau.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">Contoh-program-if.pdf</span>
+                    <span class="list-item__sub">PDF · 240 KB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-lampiran-file-hijau.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">Rubrik-penilaian.pdf</span>
+                    <span class="list-item__sub">PDF · 120 KB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section" aria-labelledby="dt1-penilaian">
+            <div class="section-header"><h3 class="section-header__title" id="dt1-penilaian">Penilaian</h3></div>
+            <p class="detail-text detail-text--default">Bobot 20% · nilai maks 100</p>
+          </section>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn--primary btn--block" type="button" data-go="kumpulkan">Kumpulkan tugas</button>
+        </div>
+      </div>
+
+      <!-- B9-2 Tenggat dekat -->
+      <div class="app-page__body" data-varian="tenggat-dekat" hidden>
+        <div class="app-page__content">
+          <div class="alert alert--warning">
+            <img class="alert__icon" src="assets/img/icon-triangle-alert.svg" width="22" height="22" alt="">
+            <div class="alert__body">
+              <p class="alert__title">Tenggat hari ini, 23.59</p>
+              <p class="alert__desc">Kumpulkan sebelum pukul 23.59 supaya tidak terlambat.</p>
+            </div>
+          </div>
+
+          <div class="subject-head">
+            <span class="subject-tile subject-tile--lg"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-calculator.svg" width="28" height="28" alt=""></span>
+            <div class="page-title page-title--detail">
+              <p class="page-title__meta">Matematika · Bu Rina Hartati</p>
+              <h2 class="page-title__title">Latihan parabola</h2>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="dt2-tenggat">
+            <div class="section-header"><h3 class="section-header__title" id="dt2-tenggat">Tenggat</h3></div>
+            <div class="deadline">
+              <span class="date-tile date-tile--warning"><span class="date-tile__month">DES</span><span class="date-tile__day">9</span></span>
+              <div class="deadline__info">
+                <p class="deadline__time">Rabu, 9 Des, 23.59</p>
+                <p class="deadline__note">Hari ini</p>
+                <span class="badge badge--warning"><img class="badge__icon" src="assets/img/icon-badge-calendar-clock.svg" width="14" height="14" alt="">Tenggat hari ini</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="dt2-instruksi">
+            <div class="section-header"><h3 class="section-header__title" id="dt2-instruksi">Instruksi</h3></div>
+            <p class="detail-text">Gambar dua grafik ini di kertas berpetak:<br>f(x) = x² − 4x + 3<br>f(x) = −x² + 2x + 8<br>Tandai titik puncak dan titik potongnya, lalu foto hasilnya.</p>
+          </section>
+
+          <section class="section" aria-labelledby="dt2-lampiran">
+            <div class="section-header"><h3 class="section-header__title" id="dt2-lampiran">Lampiran dari guru</h3></div>
+            <ul class="list-group">
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md"><img class="subject-tile__icon" src="assets/img/icon-lampiran-file-biru.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">Lembar-kerja.pdf</span>
+                    <span class="list-item__sub">PDF · 180 KB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md"><img class="subject-tile__icon" src="assets/img/icon-lampiran-image-biru.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">Contoh-grafik.png</span>
+                    <span class="list-item__sub">PNG · 320 KB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section" aria-labelledby="dt2-penilaian">
+            <div class="section-header"><h3 class="section-header__title" id="dt2-penilaian">Penilaian</h3></div>
+            <p class="detail-text detail-text--default">Bobot 10% · nilai maks 100</p>
+          </section>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn--primary btn--block" type="button" data-go="kumpulkan">Kumpulkan tugas</button>
+        </div>
+      </div>
+
+      <!-- B9-3 Terlambat -->
+      <div class="app-page__body" data-varian="terlambat" hidden>
+        <div class="app-page__content">
+          <div class="alert alert--danger">
+            <img class="alert__icon" src="assets/img/icon-circle-alert.svg" width="22" height="22" alt="">
+            <div class="alert__body">
+              <p class="alert__title">Tenggat lewat 2 hari</p>
+              <p class="alert__desc">Kamu masih bisa mengumpulkan. Tugas ditandai terlambat.</p>
+            </div>
+          </div>
+
+          <div class="subject-head">
+            <span class="subject-tile subject-tile--lg subject-tile--merah"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-book-open.svg" width="28" height="28" alt=""></span>
+            <div class="page-title page-title--detail">
+              <p class="page-title__meta">Bahasa Indonesia · Pak Hadi</p>
+              <h2 class="page-title__title">Teks eksposisi</h2>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="dt3-tenggat">
+            <div class="section-header"><h3 class="section-header__title" id="dt3-tenggat">Tenggat</h3></div>
+            <div class="deadline">
+              <span class="date-tile date-tile--danger"><span class="date-tile__month">DES</span><span class="date-tile__day">7</span></span>
+              <div class="deadline__info">
+                <p class="deadline__time">Senin, 7 Des, 23.59</p>
+                <p class="deadline__note">Lewat 2 hari</p>
+                <span class="badge badge--danger"><img class="badge__icon" src="assets/img/icon-badge-alert.svg" width="14" height="14" alt="">Terlambat</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="dt3-instruksi">
+            <div class="section-header"><h3 class="section-header__title" id="dt3-instruksi">Instruksi</h3></div>
+            <p class="detail-text">Tulis teks eksposisi 4–5 paragraf tentang sampah plastik di sekolah. Gunakan struktur tesis, argumentasi, dan penegasan ulang.</p>
+          </section>
+
+          <section class="section" aria-labelledby="dt3-lampiran">
+            <div class="section-header"><h3 class="section-header__title" id="dt3-lampiran">Lampiran dari guru</h3></div>
+            <ul class="list-group">
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md subject-tile--merah"><img class="subject-tile__icon" src="assets/img/icon-lampiran-file-merah.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">Struktur-teks.pdf</span>
+                    <span class="list-item__sub">PDF · 210 KB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md subject-tile--merah"><img class="subject-tile__icon" src="assets/img/icon-lampiran-file-merah.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">Contoh-teks.docx</span>
+                    <span class="list-item__sub">DOCX · 48 KB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section" aria-labelledby="dt3-penilaian">
+            <div class="section-header"><h3 class="section-header__title" id="dt3-penilaian">Penilaian</h3></div>
+            <p class="detail-text detail-text--default">Bobot 15% · nilai maks 100</p>
+          </section>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn--primary btn--block" type="button" data-go="kumpulkan">Kumpulkan tugas</button>
+        </div>
+      </div>
+
+      <!-- B9-4 Dikumpulkan -->
+      <div class="app-page__body" data-varian="dikumpulkan" hidden>
+        <div class="app-page__content">
+          <div class="alert alert--info">
+            <img class="alert__icon" src="assets/img/icon-banner-info.svg" width="22" height="22" alt="">
+            <div class="alert__body">
+              <p class="alert__title">Nilai belum dipublikasikan</p>
+              <p class="alert__desc">Pak Yoga sedang menilai. Kamu akan diberi tahu saat nilai keluar.</p>
+            </div>
+          </div>
+
+          <div class="subject-head">
+            <span class="subject-tile subject-tile--lg subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-code.svg" width="28" height="28" alt=""></span>
+            <div class="page-title page-title--detail">
+              <p class="page-title__meta">Pemrograman Dasar · Pak Yoga</p>
+              <h2 class="page-title__title">Flowchart login</h2>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="dt4-tenggat">
+            <div class="section-header"><h3 class="section-header__title" id="dt4-tenggat">Tenggat</h3></div>
+            <div class="deadline">
+              <span class="date-tile date-tile--info"><span class="date-tile__month">DES</span><span class="date-tile__day">7</span></span>
+              <div class="deadline__info">
+                <p class="deadline__time">Senin, 7 Des, 23.59</p>
+                <p class="deadline__note">Dikumpulkan tepat waktu</p>
+                <span class="badge badge--info"><img class="badge__icon" src="assets/img/icon-badge-info.svg" width="14" height="14" alt="">Dikumpulkan</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="dt4-kiriman">
+            <div class="section-header">
+              <h3 class="section-header__title" id="dt4-kiriman">Kirimanmu</h3>
+              <p class="section-header__meta">Senin, 7 Des, 19.20</p>
+            </div>
+            <ul class="list-group">
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-lampiran-file-hijau.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">flowchart-dinda.pdf</span>
+                    <span class="list-item__sub">PDF · 1,4 MB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+              <li class="list-item">
+                <span class="subject-tile subject-tile--md subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-lampiran-pesan-hijau.svg" width="24" height="24" alt=""></span>
+                <span class="list-item__text">
+                  <span class="list-item__title">Catatan untuk guru</span>
+                  <span class="list-item__sub">Simbol perulangan warna biru.</span>
+                </span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- B9-5 Dinilai -->
+      <div class="app-page__body" data-varian="dinilai" hidden>
+        <div class="app-page__content">
+          <div class="subject-head">
+            <span class="subject-tile subject-tile--lg subject-tile--oranye"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-languages.svg" width="28" height="28" alt=""></span>
+            <div class="page-title page-title--detail">
+              <p class="page-title__meta">Bahasa Inggris · Bu Lina</p>
+              <h2 class="page-title__title">Report text</h2>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="dt5-nilai">
+            <div class="section-header"><h3 class="section-header__title" id="dt5-nilai">Nilai</h3></div>
+            <div class="score">
+              <div class="score-ring" data-persen="88">
+                <span class="score-ring__value">88</span>
+                <span class="score-ring__scale">/100</span>
+              </div>
+              <div class="score__info">
+                <p class="score__title">88 dari 100</p>
+                <p class="score__desc">Di atas KKM 75</p>
+                <span class="badge badge--success"><img class="badge__icon" src="assets/img/icon-badge-check.svg" width="14" height="14" alt="">Dinilai</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="dt5-catatan">
+            <div class="section-header"><h3 class="section-header__title" id="dt5-catatan">Catatan guru</h3></div>
+            <div class="note-card">
+              <div class="note-card__sender">
+                <span class="note-card__avatar" aria-hidden="true">BL</span>
+                <div class="note-card__name">
+                  <p class="note-card__teacher">Bu Lina</p>
+                  <p class="note-card__time">Selasa, 8 Des, 14.10</p>
+                </div>
+              </div>
+              <p class="note-card__text">Struktur report text-mu sudah lengkap. Perhatikan simple present tense di paragraf kedua, masih ada tiga kalimat yang memakai past tense.</p>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="dt5-kiriman">
+            <div class="section-header">
+              <h3 class="section-header__title" id="dt5-kiriman">Kirimanmu</h3>
+              <p class="section-header__meta">Kamis, 3 Des, 20.15</p>
+            </div>
+            <ul class="list-group">
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md subject-tile--oranye"><img class="subject-tile__icon" src="assets/img/icon-lampiran-file-oranye.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">report-text-dinda.docx</span>
+                    <span class="list-item__sub">DOCX · 86 KB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- B10-3 Terkirim (setelah Kumpulkan tugas → Kirim) -->
+      <div class="app-page__body" data-varian="terkirim" hidden>
+        <div class="app-page__content">
+          <div class="alert alert--info">
+            <img class="alert__icon" src="assets/img/icon-banner-info.svg" width="22" height="22" alt="">
+            <div class="alert__body">
+              <p class="alert__title">Nilai belum dipublikasikan</p>
+              <p class="alert__desc">Pak Yoga menilai setelah tenggat.</p>
+            </div>
+          </div>
+
+          <div class="subject-head">
+            <span class="subject-tile subject-tile--lg subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-code.svg" width="28" height="28" alt=""></span>
+            <div class="page-title page-title--detail">
+              <p class="page-title__meta">Pemrograman Dasar · Pak Yoga</p>
+              <h2 class="page-title__title">Program if-else</h2>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="dt6-tenggat">
+            <div class="section-header"><h3 class="section-header__title" id="dt6-tenggat">Tenggat</h3></div>
+            <div class="deadline">
+              <span class="date-tile date-tile--info"><span class="date-tile__month">DES</span><span class="date-tile__day">10</span></span>
+              <div class="deadline__info">
+                <p class="deadline__time">Kamis, 10 Des, 23.59</p>
+                <p class="deadline__note">Dikumpulkan tepat waktu</p>
+                <span class="badge badge--info"><img class="badge__icon" src="assets/img/icon-badge-info.svg" width="14" height="14" alt="">Dikumpulkan</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="dt6-kiriman">
+            <div class="section-header">
+              <h3 class="section-header__title" id="dt6-kiriman">Kirimanmu</h3>
+              <p class="section-header__meta">Rabu, 9 Des, 20.05</p>
+            </div>
+            <ul class="list-group">
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-lampiran-file-hijau.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">program-if-dinda.pdf</span>
+                    <span class="list-item__sub">PDF · 1,8 MB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+              <li>
+                <button class="list-item list-item--action" type="button">
+                  <span class="subject-tile subject-tile--md subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-lampiran-image-hijau.svg" width="24" height="24" alt=""></span>
+                  <span class="list-item__text">
+                    <span class="list-item__title">hasil-program.png</span>
+                    <span class="list-item__sub">PNG · 1 MB</span>
+                  </span>
+                  <span class="list-item__trailing"><span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span></span>
+                </button>
+              </li>
+              <li class="list-item">
+                <span class="subject-tile subject-tile--md subject-tile--hijau"><img class="subject-tile__icon" src="assets/img/icon-lampiran-pesan-hijau.svg" width="24" height="24" alt=""></span>
+                <span class="list-item__text">
+                  <span class="list-item__title">Catatan untuk guru</span>
+                  <span class="list-item__sub">Mohon cek bagian elif, Pak.</span>
+                </span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Detail kuis & ujian (B9-6, B9-7) ================= -->
+
+  <section class="app-screen app-screen--app" data-screen="detail-kuis" data-title="Detail kuis · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <header class="app-bar">
+        <button class="icon-btn" type="button" data-kembali aria-label="Kembali">
+          <img class="icon-btn__icon" src="assets/img/icon-arrow-left.svg" width="24" height="24" alt="">
+        </button>
+        <h1 class="app-bar__title">Detail kuis</h1>
+      </header>
+
+      <div class="app-page__content">
+        <div class="subject-head">
+          <span class="subject-tile subject-tile--lg"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-calculator.svg" width="28" height="28" alt=""></span>
+          <div class="page-title page-title--detail">
+            <p class="page-title__meta">Matematika · Bu Rina Hartati</p>
+            <h2 class="page-title__title">Kuis parabola</h2>
+          </div>
+        </div>
+
+        <section class="section" aria-labelledby="dk-tentang">
+          <div class="section-header"><h3 class="section-header__title" id="dk-tentang">Tentang kuis</h3></div>
+          <dl class="list-group">
+            <div class="list-item">
+              <dt class="list-item__text"><span class="list-item__title">Jumlah soal</span></dt>
+              <dd class="list-item__trailing"><span class="list-item__meta">10 soal</span></dd>
+            </div>
+            <div class="list-item">
+              <dt class="list-item__text"><span class="list-item__title">Waktu</span></dt>
+              <dd class="list-item__trailing"><span class="list-item__meta">20 menit</span></dd>
+            </div>
+            <div class="list-item">
+              <dt class="list-item__text"><span class="list-item__title">Percobaan</span></dt>
+              <dd class="list-item__trailing"><span class="list-item__meta">1 dari 2</span></dd>
+            </div>
+            <div class="list-item">
+              <dt class="list-item__text"><span class="list-item__title">Tenggat</span></dt>
+              <dd class="list-item__trailing"><span class="list-item__meta">Jumat, 11 Des, 23.59</span></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="section" aria-labelledby="dk-instruksi">
+          <div class="section-header"><h3 class="section-header__title" id="dk-instruksi">Instruksi</h3></div>
+          <p class="detail-text">Kerjakan sendiri. Waktu mulai berjalan saat kamu menekan Mulai kuis. Jawaban tersimpan otomatis setiap kamu memilih.</p>
+        </section>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn--primary btn--block" type="button" data-go="kuis">Mulai kuis</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="app-screen app-screen--app" data-screen="detail-ujian" data-title="Detail ujian · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <header class="app-bar">
+        <button class="icon-btn" type="button" data-kembali aria-label="Kembali">
+          <img class="icon-btn__icon" src="assets/img/icon-arrow-left.svg" width="24" height="24" alt="">
+        </button>
+        <h1 class="app-bar__title">Detail ujian</h1>
+      </header>
+
+      <div class="app-page__content">
+        <span class="badge badge--danger detail-badge"><img class="badge__icon" src="assets/img/icon-badge-alert.svg" width="14" height="14" alt="">Ujian</span>
+
+        <div class="subject-head">
+          <span class="subject-tile subject-tile--lg"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-calculator.svg" width="28" height="28" alt=""></span>
+          <div class="page-title page-title--detail">
+            <p class="page-title__meta">Matematika · Bu Rina Hartati</p>
+            <h2 class="page-title__title">Ujian semester</h2>
+          </div>
+        </div>
+
+        <section class="section" aria-labelledby="du-tentang">
+          <div class="section-header"><h3 class="section-header__title" id="du-tentang">Tentang ujian</h3></div>
+          <dl class="list-group">
+            <div class="list-item">
+              <dt class="list-item__text"><span class="list-item__title">Jumlah soal</span></dt>
+              <dd class="list-item__trailing"><span class="list-item__meta">40 soal</span></dd>
+            </div>
+            <div class="list-item">
+              <dt class="list-item__text"><span class="list-item__title">Waktu</span></dt>
+              <dd class="list-item__trailing"><span class="list-item__meta">90 menit</span></dd>
+            </div>
+            <div class="list-item">
+              <dt class="list-item__text"><span class="list-item__title">Percobaan</span></dt>
+              <dd class="list-item__trailing"><span class="list-item__meta">1 kali</span></dd>
+            </div>
+            <div class="list-item">
+              <dt class="list-item__text"><span class="list-item__title">Dibuka</span></dt>
+              <dd class="list-item__trailing"><span class="list-item__meta">Senin, 14 Des, 07.30</span></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="section" aria-labelledby="du-instruksi">
+          <div class="section-header"><h3 class="section-header__title" id="du-instruksi">Instruksi</h3></div>
+          <p class="detail-text">Ujian dikerjakan di kelas dengan pengawasan guru. Pembahasan tampil setelah nilai dipublikasikan.</p>
+        </section>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-bar__reason">
+          <span class="badge badge--neutral"><img class="badge__icon" src="assets/img/icon-badge-clock.svg" width="14" height="14" alt="">Belum dibuka</span>
+          <p class="action-bar__note" id="ujian-alasan">Dibuka Senin, 14 Des, 07.30.</p>
+        </div>
+        <button class="btn btn--primary btn--block" type="button" disabled aria-describedby="ujian-alasan">Mulai ujian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Kumpulkan tugas (B10-1, B10-2) ================= -->
+
+  <section class="app-screen app-screen--app" data-screen="kumpulkan" data-title="Kumpulkan tugas · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <header class="app-bar">
+        <button class="icon-btn" type="button" data-kembali aria-label="Kembali">
+          <img class="icon-btn__icon" src="assets/img/icon-arrow-left.svg" width="24" height="24" alt="">
+        </button>
+        <h1 class="app-bar__title">Kumpulkan tugas</h1>
+      </header>
+
+      <!-- B10-1: satu file terunggah, satu sedang diunggah -->
+      <form class="app-page__body" action="#" method="post" novalidate data-varian="kirim" data-form-kumpulkan>
+        <div class="app-page__content">
+          <div class="page-title page-title--detail">
+            <p class="page-title__meta">Pemrograman Dasar · Kamis, 10 Des, 23.59</p>
+            <h2 class="page-title__title">Program if-else</h2>
+          </div>
+
+          <div class="upload-group">
+            <p class="form-field__label" id="kumpul-lampiran">Lampiran tugas</p>
+            <ul class="upload-list" aria-labelledby="kumpul-lampiran">
+              <li class="upload" data-unggahan>
+                <span class="upload__tile"><img class="upload__icon" src="assets/img/icon-lampiran-file-merah.svg" width="24" height="24" alt=""></span>
+                <span class="upload__info">
+                  <span class="upload__name">program-if-dinda.pdf</span>
+                  <span class="upload__meta">1,8 MB · Terunggah</span>
+                </span>
+                <button class="icon-btn upload__action" type="button" aria-label="Hapus program-if-dinda.pdf" data-hapus-unggahan>
+                  <img class="icon-btn__icon" src="assets/img/icon-trash.svg" width="24" height="24" alt="">
+                </button>
+              </li>
+              <li class="upload" data-unggahan>
+                <span class="upload__tile"><img class="upload__icon" src="assets/img/icon-lampiran-file-merah.svg" width="24" height="24" alt=""></span>
+                <span class="upload__info">
+                  <span class="upload__name">hasil-program.png</span>
+                  <progress class="upload__bar" max="100" value="60" aria-label="Mengunggah hasil-program.png">60%</progress>
+                  <span class="upload__meta">0,6 MB dari 1 MB · 60%</span>
+                </span>
+                <button class="icon-btn upload__action" type="button" aria-label="Batalkan unggahan hasil-program.png" data-hapus-unggahan>
+                  <img class="icon-btn__icon" src="assets/img/icon-x.svg" width="24" height="24" alt="">
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-field form-field--lg">
+            <label class="form-field__label" for="kumpul-catatan">Catatan untuk guru</label>
+            <div class="form-field__control form-field__control--area">
+              <textarea class="form-field__input form-field__input--area" id="kumpul-catatan" name="catatan" rows="4" maxlength="500" aria-describedby="kumpul-bantuan" data-hitung-sumber>Mohon cek bagian elif, Pak.</textarea>
+            </div>
+            <p class="form-field__help form-field__help--split" id="kumpul-bantuan">
+              <span>Draf tersimpan otomatis.</span>
+              <span data-hitung-teks>27/500</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn--primary btn--block" type="submit">Kirim</button>
+        </div>
+      </form>
+
+      <!-- B10-2: dua file gagal, tombol Kirim nonaktif -->
+      <form class="app-page__body" action="#" method="post" novalidate data-varian="gagal" hidden>
+        <div class="app-page__content">
+          <div class="alert alert--danger" role="alert">
+            <img class="alert__icon" src="assets/img/icon-circle-alert.svg" width="22" height="22" alt="">
+            <div class="alert__body">
+              <p class="alert__title">2 file belum terunggah</p>
+              <p class="alert__desc">Ganti atau unggah ulang file yang gagal, lalu kirim.</p>
+            </div>
+          </div>
+
+          <div class="page-title page-title--detail">
+            <p class="page-title__meta">Pemrograman Dasar · Kamis, 10 Des, 23.59</p>
+            <h2 class="page-title__title">Program if-else</h2>
+          </div>
+
+          <div class="upload-group">
+            <p class="form-field__label" id="gagal-lampiran">Lampiran tugas</p>
+            <ul class="upload-list" aria-labelledby="gagal-lampiran">
+              <li class="upload upload--error">
+                <span class="upload__tile"><img class="upload__icon" src="assets/img/icon-lampiran-file-danger.svg" width="24" height="24" alt=""></span>
+                <span class="upload__info">
+                  <span class="upload__name">foto-hasil.jpg</span>
+                  <span class="upload__meta">Ukuran 14 MB, lebih dari 10 MB. Pilih file lain.</span>
+                </span>
+                <!-- TODO: pemilih file pengganti belum ada desainnya -->
+                <button class="icon-btn upload__action" type="button" aria-label="Ganti foto-hasil.jpg">
+                  <img class="icon-btn__icon" src="assets/img/icon-rotate-cw-danger.svg" width="24" height="24" alt="">
+                </button>
+              </li>
+              <li class="upload upload--error">
+                <span class="upload__tile"><img class="upload__icon" src="assets/img/icon-lampiran-file-danger.svg" width="24" height="24" alt=""></span>
+                <span class="upload__info">
+                  <span class="upload__name">program-if-dinda.pdf</span>
+                  <span class="upload__meta">Gagal mengunggah. Sinyal terputus.</span>
+                </span>
+                <button class="icon-btn upload__action" type="button" aria-label="Unggah ulang program-if-dinda.pdf">
+                  <img class="icon-btn__icon" src="assets/img/icon-rotate-cw-danger.svg" width="24" height="24" alt="">
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-field form-field--lg">
+            <label class="form-field__label" for="gagal-catatan">Catatan untuk guru</label>
+            <div class="form-field__control form-field__control--area">
+              <textarea class="form-field__input form-field__input--area" id="gagal-catatan" name="catatan" rows="4" maxlength="500" aria-describedby="gagal-bantuan" data-hitung-sumber>Mohon cek bagian elif, Pak.</textarea>
+            </div>
+            <p class="form-field__help form-field__help--split" id="gagal-bantuan">
+              <span>Draf tersimpan otomatis.</span>
+              <span data-hitung-teks>27/500</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn--primary btn--block" type="submit" disabled>Kirim</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= Kerjakan kuis (B11) ================= -->
+
+  <!-- Isi soal, jawaban, timer, dan daftar soal diatur script.js (data KUIS).
+       Keadaan review: #kuis/soal, dijawab, gambar, terakhir, belum-semua, daftar, kumpulkan, waktu-habis, offline -->
+  <section class="app-screen app-screen--app" data-screen="kuis" data-title="Kuis parabola · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <header class="app-bar">
+        <button class="icon-btn" type="button" data-go="detail-kuis" aria-label="Kembali ke detail kuis">
+          <img class="icon-btn__icon" src="assets/img/icon-arrow-left.svg" width="24" height="24" alt="">
+        </button>
+        <h1 class="app-bar__title">Kuis parabola</h1>
+      </header>
+
+      <div class="app-page__content">
+        <div class="alert alert--info" role="status" data-kuis-habis hidden>
+          <img class="alert__icon" src="assets/img/icon-banner-info.svg" width="22" height="22" alt="">
+          <div class="alert__body">
+            <p class="alert__title">Waktu habis</p>
+            <p class="alert__desc">Jawabanmu sudah dikumpulkan.</p>
+          </div>
+        </div>
+        <div class="alert alert--offline" role="status" data-kuis-offline hidden>
+          <img class="alert__icon" src="assets/img/icon-wifi-off.svg" width="22" height="22" alt="">
+          <div class="alert__body">
+            <p class="alert__title">Koneksi terputus</p>
+            <p class="alert__desc">Jawabanmu tersimpan di HP. Dikirim otomatis saat online.</p>
+          </div>
+        </div>
+
+        <div class="quiz-status">
+          <div class="progress">
+            <div class="progress__header">
+              <span class="progress__title" id="kuis-posisi" data-kuis-posisi>Soal 1 dari 10</span>
+              <span class="progress__count" data-kuis-dijawab>0 dijawab</span>
+            </div>
+            <progress class="progress__track" max="10" value="0" aria-labelledby="kuis-posisi" data-kuis-progres>0%</progress>
+          </div>
+          <div class="quiz-status__tools">
+            <span class="badge badge--neutral" role="timer" data-kuis-timer>
+              <img class="badge__icon" src="assets/img/icon-badge-clock.svg" width="14" height="14" alt="" data-kuis-timer-ikon>
+              <span data-kuis-timer-teks>Sisa 20.00</span>
+            </span>
+            <button class="text-link" type="button" data-buka-daftar-soal>Daftar soal</button>
+          </div>
+        </div>
+
+        <section class="question" aria-labelledby="kuis-soal">
+          <div class="question__head">
+            <p class="question__type">Pilihan ganda</p>
+            <h2 class="question__title" id="kuis-soal" data-kuis-soal>Bentuk umum fungsi kuadrat adalah …</h2>
+          </div>
+          <figure class="question__figure" data-kuis-gambar hidden>
+            <img class="question__img" src="assets/img/soal-grafik-parabola.svg" width="300" height="220" alt="Grafik parabola terbuka ke atas. Memotong sumbu x di x = −1 dan x = 3, memotong sumbu y di y = −3, titik terendahnya di x = 1, y = −4.">
+          </figure>
+          <fieldset class="question__options" aria-labelledby="kuis-soal" data-kuis-opsi>
+            <label class="option">
+              <input class="option__input" type="radio" name="jawaban" value="0">
+              <span class="option__letter" aria-hidden="true">A</span>
+              <span class="option__text" data-kuis-opsi-teks>f(x) = ax² + bx + c, a ≠ 0</span>
+            </label>
+            <label class="option">
+              <input class="option__input" type="radio" name="jawaban" value="1">
+              <span class="option__letter" aria-hidden="true">B</span>
+              <span class="option__text" data-kuis-opsi-teks>f(x) = ax + b</span>
+            </label>
+            <label class="option">
+              <input class="option__input" type="radio" name="jawaban" value="2">
+              <span class="option__letter" aria-hidden="true">C</span>
+              <span class="option__text" data-kuis-opsi-teks>f(x) = a/x + b</span>
+            </label>
+            <label class="option">
+              <input class="option__input" type="radio" name="jawaban" value="3">
+              <span class="option__letter" aria-hidden="true">D</span>
+              <span class="option__text" data-kuis-opsi-teks>f(x) = ax³ + bx</span>
+            </label>
+          </fieldset>
+        </section>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-bar__reason" data-kuis-alasan hidden>
+          <span class="badge badge--warning"><img class="badge__icon" src="assets/img/icon-badge-alert-warning.svg" width="14" height="14" alt=""><span data-kuis-alasan-judul>1 soal belum dijawab</span></span>
+          <p class="action-bar__note" id="kuis-alasan" data-kuis-alasan-teks>Jawab soal 7 dulu, lalu kumpulkan.</p>
+        </div>
+        <button class="btn btn--primary btn--block" type="button" data-kuis-utama>Berikutnya</button>
+        <button class="btn btn--secondary btn--block" type="button" data-kuis-sebelumnya>Sebelumnya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Hasil kuis & Pembahasan (B12) ================= -->
+
+  <section class="app-screen app-screen--app" data-screen="hasil-kuis" data-title="Hasil kuis · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <header class="app-bar">
+        <button class="icon-btn" type="button" data-go="detail-kuis" aria-label="Kembali ke detail kuis">
+          <img class="icon-btn__icon" src="assets/img/icon-arrow-left.svg" width="24" height="24" alt="">
+        </button>
+        <h1 class="app-bar__title">Hasil kuis</h1>
+      </header>
+
+      <!-- B12-1 Sudah dinilai -->
+      <div class="app-page__body" data-varian="dinilai">
+        <div class="app-page__content">
+          <div class="subject-head">
+            <span class="subject-tile subject-tile--lg"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-calculator.svg" width="28" height="28" alt=""></span>
+            <div class="page-title page-title--detail">
+              <p class="page-title__meta">Matematika · Bu Rina Hartati</p>
+              <h2 class="page-title__title">Kuis parabola</h2>
+              <p class="page-title__desc">Dikumpulkan Rabu, 9 Des, 19.48</p>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="hk-nilai">
+            <div class="section-header"><h3 class="section-header__title" id="hk-nilai">Nilai</h3></div>
+            <div class="score">
+              <div class="score-ring score-ring--warning" data-persen="80">
+                <span class="score-ring__value">80</span>
+                <span class="score-ring__scale">/100</span>
+              </div>
+              <div class="score__info">
+                <p class="score__title">8 benar · 2 salah</p>
+                <p class="score__desc">Nilai 80 dari 100, di atas KKM 75</p>
+                <span class="badge badge--success"><img class="badge__icon" src="assets/img/icon-badge-check.svg" width="14" height="14" alt="">Dinilai</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="hk-pembahasan">
+            <div class="section-header">
+              <h3 class="section-header__title" id="hk-pembahasan">Pembahasan</h3>
+              <p class="section-header__meta">10 soal</p>
+            </div>
+            <ul class="list-group">
+              <li>
+                <button class="list-item list-item--action" type="button" data-go="pembahasan/1">
+                  <span class="list-item__text">
+                    <span class="list-item__title">Soal 1</span>
+                    <span class="list-item__sub">Bentuk umum fungsi kuadrat</span>
+                  </span>
+                  <span class="list-item__trailing">
+                    <span class="list-item__meta list-item__meta--success">Benar</span>
+                    <span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button class="list-item list-item--action" type="button" data-go="pembahasan/2">
+                  <span class="list-item__text">
+                    <span class="list-item__title">Soal 2</span>
+                    <span class="list-item__sub">Membaca grafik parabola</span>
+                  </span>
+                  <span class="list-item__trailing">
+                    <span class="list-item__meta list-item__meta--success">Benar</span>
+                    <span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button class="list-item list-item--action" type="button" data-go="pembahasan/3">
+                  <span class="list-item__text">
+                    <span class="list-item__title">Soal 3</span>
+                    <span class="list-item__sub">Titik puncak</span>
+                  </span>
+                  <span class="list-item__trailing">
+                    <span class="list-item__meta list-item__meta--success">Benar</span>
+                    <span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button class="list-item list-item--action" type="button" data-go="pembahasan/4">
+                  <span class="list-item__text">
+                    <span class="list-item__title">Soal 4</span>
+                    <span class="list-item__sub">Sumbu simetri</span>
+                  </span>
+                  <span class="list-item__trailing">
+                    <span class="list-item__meta list-item__meta--danger">Salah</span>
+                    <span class="list-item__chevron"><img class="list-item__chevron-icon" src="assets/img/icon-chevron.svg" width="20" height="20" alt=""></span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section" aria-labelledby="hk-percobaan">
+            <div class="section-header"><h3 class="section-header__title" id="hk-percobaan">Percobaan</h3></div>
+            <p class="detail-text">Sisa 1 dari 2 percobaan.</p>
+          </section>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn--primary btn--block" type="button" data-go="kuis">Ulangi kuis</button>
+        </div>
+      </div>
+
+      <!-- B12-3 Menunggu publikasi nilai -->
+      <div class="app-page__body" data-varian="menunggu" hidden>
+        <div class="app-page__content">
+          <div class="alert alert--info">
+            <img class="alert__icon" src="assets/img/icon-banner-info.svg" width="22" height="22" alt="">
+            <div class="alert__body">
+              <p class="alert__title">Nilai belum dipublikasikan</p>
+              <p class="alert__desc">Bu Rina mempublikasikan nilai setelah semua siswa selesai.</p>
+            </div>
+          </div>
+
+          <div class="subject-head">
+            <span class="subject-tile subject-tile--lg"><img class="subject-tile__icon" src="assets/img/icon-tile-lg-calculator.svg" width="28" height="28" alt=""></span>
+            <div class="page-title page-title--detail">
+              <p class="page-title__meta">Matematika · Bu Rina Hartati</p>
+              <h2 class="page-title__title">Kuis parabola</h2>
+              <p class="page-title__desc">Dikumpulkan Rabu, 9 Des, 19.48</p>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="hm-nilai">
+            <div class="section-header"><h3 class="section-header__title" id="hm-nilai">Nilai</h3></div>
+            <div class="score">
+              <div class="score-ring score-ring--neutral">
+                <span class="score-ring__value"><span aria-hidden="true">–</span><span class="sr-only">Belum ada nilai</span></span>
+                <span class="score-ring__scale">/100</span>
+              </div>
+              <div class="score__info">
+                <p class="score__title">Menunggu nilai</p>
+                <p class="score__desc">10 dari 10 soal dijawab</p>
+                <span class="badge badge--info"><img class="badge__icon" src="assets/img/icon-badge-info.svg" width="14" height="14" alt="">Dikumpulkan</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="hm-pembahasan">
+            <div class="section-header"><h3 class="section-header__title" id="hm-pembahasan">Pembahasan</h3></div>
+            <p class="detail-text">Pembahasan tampil setelah nilai dipublikasikan.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B12-2 Pembahasan: isi soal dari data KUIS di script.js (#pembahasan/<nomor>) -->
+  <section class="app-screen app-screen--app" data-screen="pembahasan" data-title="Pembahasan · LMS SMK UMMI Bogor" tabindex="-1" hidden>
+    <div class="app-page app-page--wide">
+      <header class="app-bar">
+        <button class="icon-btn" type="button" data-go="hasil-kuis" aria-label="Kembali ke hasil kuis">
+          <img class="icon-btn__icon" src="assets/img/icon-arrow-left.svg" width="24" height="24" alt="">
+        </button>
+        <h1 class="app-bar__title">Pembahasan</h1>
+      </header>
+
+      <div class="app-page__content">
+        <span class="badge badge--danger detail-badge" data-bahas-status><img class="badge__icon" src="assets/img/icon-badge-alert.svg" width="14" height="14" alt="" data-bahas-status-ikon><span data-bahas-status-teks>Salah</span></span>
+
+        <section class="question" aria-labelledby="bahas-soal">
+          <div class="question__head">
+            <p class="question__type">Pilihan ganda</p>
+            <h2 class="question__title" id="bahas-soal" data-bahas-soal>Sumbu simetri grafik f(x) = 2x² + 8x − 1 adalah …</h2>
+          </div>
+          <figure class="question__figure" data-bahas-gambar hidden>
+            <img class="question__img" src="assets/img/soal-grafik-parabola.svg" width="300" height="220" alt="Grafik parabola terbuka ke atas. Memotong sumbu x di x = −1 dan x = 3, memotong sumbu y di y = −3, titik terendahnya di x = 1, y = −4.">
+          </figure>
+          <ul class="question__options" aria-labelledby="bahas-soal" data-bahas-opsi>
+            <li class="option option--correct">
+              <span class="option__letter" aria-hidden="true">A</span>
+              <span class="option__text">x = −2</span>
+              <img class="option__mark" src="assets/img/icon-opsi-benar.svg" width="20" height="20" alt="Kunci jawaban">
+            </li>
+            <li class="option option--wrong">
+              <span class="option__letter" aria-hidden="true">B</span>
+              <span class="option__text">x = 2</span>
+              <img class="option__mark" src="assets/img/icon-opsi-salah.svg" width="20" height="20" alt="Jawabanmu">
+            </li>
+            <li class="option option--muted">
+              <span class="option__letter" aria-hidden="true">C</span>
+              <span class="option__text">x = −4</span>
+            </li>
+            <li class="option option--muted">
+              <span class="option__letter" aria-hidden="true">D</span>
+              <span class="option__text">x = 4</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="bahas-judul">
+          <div class="section-header"><h3 class="section-header__title" id="bahas-judul">Pembahasan</h3></div>
+          <p class="detail-text detail-text--default" data-bahas-teks>Jawabanmu B, kuncinya A.<br>Sumbu simetri: x = −b/2a.<br>Untuk f(x) = 2x² + 8x − 1, a = 2 dan b = 8.<br>Jadi x = −8/4 = −2.</p>
+        </section>
       </div>
     </div>
   </section>
@@ -1673,11 +2980,11 @@
           <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-beranda.svg" width="22" height="22" alt=""></span>
           <span class="bottom-nav__label">Beranda</span>
         </button>
-        <button class="bottom-nav__item" type="button">
+        <button class="bottom-nav__item" type="button" data-go="mapel">
           <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-kelas.svg" width="22" height="22" alt=""></span>
           <span class="bottom-nav__label">Kelas</span>
         </button>
-        <button class="bottom-nav__item" type="button">
+        <button class="bottom-nav__item" type="button" data-go="tugas">
           <span class="bottom-nav__indicator"><img class="bottom-nav__icon" src="assets/img/icon-nav-tugas.svg" width="22" height="22" alt=""></span>
           <span class="bottom-nav__label">Tugas</span>
         </button>
@@ -1784,7 +3091,38 @@
     </form>
   </dialog>
 
-  <!-- Snackbar: Kontak tersimpan -->
+  <!-- Sheet: daftar soal kuis (B11-4). Baris soal diisi script.js -->
+  <dialog class="sheet" aria-labelledby="daftar-soal-judul" data-sheet-daftar-soal>
+    <form class="sheet__body" method="dialog">
+      <span class="sheet__handle" aria-hidden="true"></span>
+      <div class="page-title page-title--detail">
+        <h2 class="page-title__title" id="daftar-soal-judul">Daftar soal</h2>
+        <p class="page-title__desc" data-daftar-soal-ringkas>2 dari 10 soal sudah dijawab</p>
+      </div>
+      <ul class="list-group" data-daftar-soal></ul>
+      <div class="sheet__actions">
+        <button class="btn btn--secondary btn--block" type="submit" value="kembali" data-daftar-soal-kembali>Kembali ke soal 3</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Sheet: konfirmasi kumpulkan jawaban (B11-5) -->
+  <dialog class="sheet" aria-labelledby="kumpul-kuis-judul" data-sheet-kumpul-kuis>
+    <form class="sheet__body" method="dialog">
+      <span class="sheet__handle" aria-hidden="true"></span>
+      <div class="page-title page-title--detail">
+        <h2 class="page-title__title" id="kumpul-kuis-judul">Kumpulkan jawaban?</h2>
+        <p class="page-title__desc">Jawaban tidak bisa diubah setelah dikumpulkan.</p>
+      </div>
+      <p class="detail-text" data-kumpul-kuis-teks>Semua 10 soal sudah dijawab. Sisa waktu 06.12.</p>
+      <div class="sheet__actions">
+        <button class="btn btn--primary btn--block" type="submit" value="kumpulkan" data-kumpul-kuis>Kumpulkan</button>
+        <button class="btn btn--tertiary btn--block" type="submit" value="periksa">Periksa lagi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Snackbar bersama (Kontak tersimpan, Tugas terkirim) -->
   <div class="snackbar" role="status" data-snackbar hidden>
     <img class="snackbar__icon" src="assets/img/icon-snackbar-check.svg" width="20" height="20" alt="">
     <p class="snackbar__text" data-snackbar-teks>Kontak tersimpan</p>

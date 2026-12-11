@@ -12,6 +12,7 @@
    10. A6 Profil & Ubah kontak
    11. Reset Password: email, kode OTP (timer & Kirim Ulang), kata sandi baru
    12. Beranda siswa (memuat, kosong, carousel) & Nilai kehadiran (tab)
+   13. Tugas, detail tugas, kumpulkan, kuis (timer, daftar soal), hasil & pembahasan
    ========================================================================== */
 {
   /* ---------- Pengaturan ---------- */
@@ -437,6 +438,9 @@
   let timerSnackbar = null;
 
   function tampilkanSnackbar(teks) {
+    // Layar tanpa Bottom Nav: snackbar turun ke 16 dari bawah
+    const layar = document.querySelector(`[data-screen="${layarAktif}"]`);
+    snackbar.classList.toggle('snackbar--rendah', !layar || !layar.querySelector('.bottom-nav'));
     snackbarTeks.textContent = teks;
     snackbar.hidden = false;
     clearTimeout(timerSnackbar);
@@ -462,6 +466,8 @@
   function perbaruiKoneksi() {
     if (layarAktif === 'ganti-sandi' && sedangOffline()) aturOfflineSandi(true);
     if (layarAktif === 'profil') aturOfflineProfil();
+    if (layarAktif === 'tugas') aturOfflineTugas(sedangOffline());
+    if (layarAktif === 'kuis') tampilkanSoal();
   }
 
   /* ---------- Foto profil ---------- */
@@ -1205,34 +1211,586 @@
 
   /* ---------- Nilai & kehadiran: Segmented Nilai / Kehadiran ---------- */
 
-  const layarNilai = document.querySelector('[data-screen="nilai-kehadiran"]');
-  const tabNilai = [...layarNilai.querySelectorAll('[role="tab"]')];
+  // Tablist (Segmented & Tabs garis bawah): klik atau panah kiri/kanan memilih tab.
+  // Tanpa saatPilih, panel [data-panel] yang sesuai langsung ditampilkan.
+  function pasangTab(layar, saatPilih) {
+    const daftarTab = [...layar.querySelectorAll('[role="tab"][data-tab]')];
 
-  function pilihTabNilai(nama, fokus) {
-    tabNilai.forEach((tab) => {
-      const aktif = tab.dataset.tab === nama;
-      tab.setAttribute('aria-selected', String(aktif));
-      tab.tabIndex = aktif ? 0 : -1;
-      if (aktif && fokus) tab.focus();
+    function pilih(nama, fokus) {
+      daftarTab.forEach((tab) => {
+        const aktif = tab.dataset.tab === nama;
+        tab.setAttribute('aria-selected', String(aktif));
+        tab.tabIndex = aktif ? 0 : -1;
+        if (aktif && fokus) tab.focus();
+      });
+      if (saatPilih) saatPilih(nama);
+      else layar.querySelectorAll('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== nama; });
+    }
+
+    daftarTab.forEach((tab, i) => {
+      tab.addEventListener('click', () => pilih(tab.dataset.tab));
+
+      // Panah kiri/kanan pindah tab (pola tablist)
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const geser = e.key === 'ArrowRight' ? 1 : -1;
+        pilih(daftarTab[(i + geser + daftarTab.length) % daftarTab.length].dataset.tab, true);
+      });
     });
-    layarNilai.querySelectorAll('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== nama; });
+
+    return pilih;
   }
 
-  tabNilai.forEach((tab, i) => {
-    tab.addEventListener('click', () => pilihTabNilai(tab.dataset.tab));
-
-    // Panah kiri/kanan pindah opsi (pola tablist)
-    tab.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      e.preventDefault();
-      const geser = e.key === 'ArrowRight' ? 1 : -1;
-      const berikut = tabNilai[(i + geser + tabNilai.length) % tabNilai.length];
-      pilihTabNilai(berikut.dataset.tab, true);
-    });
-  });
+  const pilihTabNilai = pasangTab(document.querySelector('[data-screen="nilai-kehadiran"]'));
 
   saatTampil['nilai-kehadiran'] = (state) => {
     pilihTabNilai(state === 'kehadiran' ? 'kehadiran' : 'nilai');
+  };
+
+  /* ==========================================================================
+     13. TUGAS, DETAIL TUGAS, KUMPULKAN, KUIS, HASIL & PEMBAHASAN
+     ========================================================================== */
+
+  // Buat elemen dengan kelas dan teks (isi dari data, tanpa innerHTML)
+  function buatEl(tag, kelas, teks) {
+    const el = document.createElement(tag);
+    if (kelas) el.className = kelas;
+    if (teks !== undefined) el.textContent = teks;
+    return el;
+  }
+
+  // Layar dengan beberapa blok [data-varian]: tampilkan satu sesuai state, selain itu blok bawaan
+  function pilihVarian(layar, state, bawaan) {
+    const ada = layar.querySelector(`[data-varian="${state}"]`);
+    const varian = ada ? state : bawaan;
+    layar.querySelectorAll('[data-varian]').forEach((blok) => { blok.hidden = blok.dataset.varian !== varian; });
+    return varian;
+  }
+
+  /* ---------- Tugas: tab Aktif / Selesai / Terlambat, memuat, kosong, offline ---------- */
+
+  const layarTugas = document.querySelector('[data-screen="tugas"]');
+  const skeletonTugas = layarTugas.querySelector('[data-tugas-memuat]');
+  const panelTugas = layarTugas.querySelectorAll('[data-panel]');
+  let tabTugas = 'aktif';
+  let tugasMemuat = false;
+  let tugasDimuat = false;
+
+  function perbaruiPanelTugas() {
+    skeletonTugas.hidden = !tugasMemuat;
+    panelTugas.forEach((panel) => { panel.hidden = tugasMemuat || panel.dataset.panel !== tabTugas; });
+  }
+
+  const pilihTabTugas = pasangTab(layarTugas, (nama) => {
+    tabTugas = nama;
+    perbaruiPanelTugas();
+  });
+
+  // Kosong (frame B8-3): tab Aktif tanpa tugas
+  function aturKosongTugas(kosong) {
+    layarTugas.querySelectorAll('[data-ada-isi]').forEach((el) => { el.hidden = kosong; });
+    layarTugas.querySelectorAll('[data-kosong]').forEach((el) => { el.hidden = !kosong; });
+  }
+
+  // Offline (frame B8-5): banner offline, hanya tugas yang sudah tersimpan di HP
+  function aturOfflineTugas(offline) {
+    layarTugas.querySelector('[data-tugas-offline]').hidden = !offline;
+    layarTugas.querySelector('[data-tugas-tenggat]').hidden = offline;
+    layarTugas.querySelectorAll('[data-perlu-online]').forEach((el) => { el.hidden = offline; });
+  }
+
+  layarTugas.querySelector('[data-pilih-tab]').addEventListener('click', (e) => {
+    pilihTabTugas(e.currentTarget.dataset.pilihTab, true);
+  });
+
+  saatTampil.tugas = (state) => {
+    const kosong = state === 'kosong';
+    aturKosongTugas(kosong);
+    if (!kosong) aturOfflineTugas(sedangOffline());
+
+    tugasMemuat = state === 'memuat' || !tugasDimuat;
+    pilihTabTugas(state === 'selesai' || state === 'terlambat' ? state : 'aktif');
+    if (tugasMemuat && state !== 'memuat') {
+      setTimeout(() => {
+        tugasDimuat = true;
+        tugasMemuat = false;
+        if (layarAktif === 'tugas') perbaruiPanelTugas();
+      }, LAMA_MEMUAT_MS);
+    }
+  };
+
+  /* ---------- Detail tugas: belum, tenggat-dekat, terlambat, dikumpulkan, dinilai, terkirim ---------- */
+
+  const layarDetailTugas = document.querySelector('[data-screen="detail-tugas"]');
+
+  saatTampil['detail-tugas'] = (state) => {
+    const varian = pilihVarian(layarDetailTugas, state, 'belum');
+    if (varian === 'terkirim') tampilkanSnackbar('Tugas terkirim ke Pak Yoga.');
+  };
+
+  /* ---------- Kumpulkan tugas: hapus file, hitung karakter, kirim ---------- */
+
+  const layarKumpulkan = document.querySelector('[data-screen="kumpulkan"]');
+  const formKumpulkan = layarKumpulkan.querySelector('[data-form-kumpulkan]');
+  const daftarUnggahan = formKumpulkan.querySelector('.upload-list');
+  const unggahanAwal = [...daftarUnggahan.children];
+
+  // Hitungan karakter "27/500" di bawah Text Area
+  function perbaruiHitungan(textarea) {
+    const teks = textarea.closest('.form-field').querySelector('[data-hitung-teks]');
+    teks.textContent = textarea.value.length + '/' + textarea.maxLength;
+  }
+
+  layarKumpulkan.querySelectorAll('[data-hitung-sumber]').forEach((textarea) => {
+    textarea.addEventListener('input', () => perbaruiHitungan(textarea));
+  });
+
+  // Tombol sampah / batal: hapus baris, fokus pindah ke baris berikutnya atau ke catatan
+  daftarUnggahan.addEventListener('click', (e) => {
+    const tombol = e.target.closest('[data-hapus-unggahan]');
+    if (!tombol) return;
+    const baris = tombol.closest('[data-unggahan]');
+    const tetangga = baris.nextElementSibling || baris.previousElementSibling;
+    baris.remove();
+    if (tetangga) tetangga.querySelector('[data-hapus-unggahan]').focus();
+    else formKumpulkan.querySelector('textarea').focus();
+  });
+
+  layarKumpulkan.querySelectorAll('form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      pergiKe('detail-tugas/terkirim');
+    });
+  });
+
+  saatTampil.kumpulkan = (state) => {
+    pilihVarian(layarKumpulkan, state, 'kirim');
+    layarKumpulkan.querySelectorAll('form').forEach((form) => form.reset());
+    daftarUnggahan.replaceChildren(...unggahanAwal);
+    layarKumpulkan.querySelectorAll('[data-hitung-sumber]').forEach(perbaruiHitungan);
+  };
+
+  /* ---------- Data kuis "Kuis parabola" (soal 3, 4, 8, 10 dari frame Figma; soal lain contoh) ---------- */
+
+  const HURUF = ['A', 'B', 'C', 'D'];
+  const KUIS = {
+    menit: 20,
+    // Jawaban di hasil kuis (frame B12-1: 8 benar · 2 salah, soal 4 salah)
+    jawabanHasil: [0, 0, 0, 1, 1, 0, 1, 0, 3, 0],
+    soal: [
+      {
+        topik: 'Bentuk umum fungsi kuadrat',
+        teks: 'Bentuk umum fungsi kuadrat adalah …',
+        opsi: ['f(x) = ax² + bx + c, a ≠ 0', 'f(x) = ax + b', 'f(x) = a/x + b', 'f(x) = ax³ + bx'],
+        kunci: 0,
+        bahas: ['Fungsi kuadrat punya pangkat tertinggi 2.', 'Bentuknya f(x) = ax² + bx + c dengan a ≠ 0.'],
+      },
+      {
+        topik: 'Membaca grafik parabola',
+        teks: 'Perhatikan grafik fungsi kuadrat berikut. Titik puncak grafik tersebut adalah …',
+        gambar: true,
+        opsi: ['(1, −4)', '(−1, 0)', '(3, 0)', '(0, −3)'],
+        kunci: 0,
+        bahas: ['Titik puncak adalah titik terendah grafik.', 'Titik terendah ada di x = 1 dan y = −4.', 'Jadi titik puncaknya (1, −4).'],
+      },
+      {
+        topik: 'Titik puncak',
+        teks: 'Titik puncak grafik f(x) = x² − 4x + 3 adalah …',
+        opsi: ['(2, −1)', '(−2, 3)', '(2, 3)', '(4, 3)'],
+        kunci: 0,
+        bahas: ['Absis puncak: x = −b/2a = 4/2 = 2.', 'f(2) = 4 − 8 + 3 = −1.', 'Jadi titik puncaknya (2, −1).'],
+      },
+      {
+        topik: 'Sumbu simetri',
+        teks: 'Sumbu simetri grafik f(x) = 2x² + 8x − 1 adalah …',
+        opsi: ['x = −2', 'x = 2', 'x = −4', 'x = 4'],
+        kunci: 0,
+        bahas: ['Sumbu simetri: x = −b/2a.', 'Untuk f(x) = 2x² + 8x − 1, a = 2 dan b = 8.', 'Jadi x = −8/4 = −2.'],
+      },
+      {
+        topik: 'Titik potong sumbu y',
+        teks: 'Grafik f(x) = x² + 3x − 10 memotong sumbu y di titik …',
+        opsi: ['(0, 10)', '(0, −10)', '(−10, 0)', '(0, 3)'],
+        kunci: 1,
+        bahas: ['Titik potong sumbu y didapat saat x = 0.', 'f(0) = −10, jadi titiknya (0, −10).'],
+      },
+      {
+        topik: 'Arah parabola',
+        teks: 'Grafik f(x) = −2x² + 4x + 1 terbuka ke …',
+        opsi: ['Bawah', 'Atas', 'Kanan', 'Kiri'],
+        kunci: 0,
+        bahas: ['Nilai a = −2, negatif.', 'Jadi parabola terbuka ke bawah.'],
+      },
+      {
+        topik: 'Akar persamaan kuadrat',
+        teks: 'Akar-akar persamaan x² − 5x + 6 = 0 adalah …',
+        opsi: ['x = −2 dan x = −3', 'x = 1 dan x = 6', 'x = 2 dan x = 3', 'x = −1 dan x = 6'],
+        kunci: 2,
+        bahas: ['Faktorkan: x² − 5x + 6 = (x − 2)(x − 3).', 'Jadi x = 2 dan x = 3.'],
+      },
+      {
+        topik: 'Nilai minimum',
+        teks: 'Nilai minimum f(x) = x² − 6x + 5 adalah …',
+        opsi: ['−4', '5', '3', '−9'],
+        kunci: 0,
+        bahas: ['Absis puncak: x = 6/2 = 3.', 'f(3) = 9 − 18 + 5 = −4.', 'Jadi nilai minimumnya −4.'],
+      },
+      {
+        topik: 'Diskriminan',
+        teks: 'Diskriminan persamaan x² + 4x + 4 = 0 adalah …',
+        opsi: ['4', '8', '16', '0'],
+        kunci: 3,
+        bahas: ['D = b² − 4ac = 16 − 16 = 0.'],
+      },
+      {
+        topik: 'Titik potong sumbu x',
+        teks: 'Grafik f(x) = −x² + 2x + 8 memotong sumbu x di titik …',
+        opsi: ['(−2, 0) dan (4, 0)', '(2, 0) dan (−4, 0)', '(0, 8) dan (4, 0)', '(−2, 0) dan (0, 8)'],
+        kunci: 0,
+        bahas: ['Saat memotong sumbu x, f(x) = 0.', 'x² − 2x − 8 = 0, jadi (x + 2)(x − 4) = 0.', 'Jadi titiknya (−2, 0) dan (4, 0).'],
+      },
+    ],
+  };
+
+  // Keadaan review #kuis/<state>: nomor soal (mulai 0), soal yang sudah dijawab, sisa waktu (detik)
+  const CONTOH_KUIS = {
+    soal: { nomor: 2, dijawab: [0, 1], sisa: 14 * 60 + 32 },
+    gambar: { nomor: 1, dijawab: [0], sisa: 17 * 60 + 5 },
+    dijawab: { nomor: 2, dijawab: [0, 1, 2], sisa: 13 * 60 + 50 },
+    terakhir: { nomor: 9, dijawab: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], sisa: 6 * 60 + 12 },
+    'belum-semua': { nomor: 9, dijawab: [0, 1, 2, 3, 4, 5, 7, 8, 9], sisa: 6 * 60 + 12 },
+    daftar: { nomor: 2, dijawab: [0, 1], sisa: 14 * 60 + 32 },
+    kumpulkan: { nomor: 9, dijawab: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], sisa: 6 * 60 + 12 },
+    'waktu-habis': { nomor: 7, dijawab: [0, 1, 2, 3, 4, 5, 6, 8], sisa: 0 },
+    offline: { nomor: 2, dijawab: [0, 1, 2], sisa: 4 * 60 + 50 },
+  };
+  const BATAS_WASPADA_DETIK = 5 * 60;      // sisa < 5 menit → badge waktu kuning
+
+  /* ---------- Kerjakan kuis ---------- */
+
+  const layarKuis = document.querySelector('[data-screen="kuis"]');
+  const elKuis = {
+    habis: layarKuis.querySelector('[data-kuis-habis]'),
+    offline: layarKuis.querySelector('[data-kuis-offline]'),
+    posisi: layarKuis.querySelector('[data-kuis-posisi]'),
+    dijawab: layarKuis.querySelector('[data-kuis-dijawab]'),
+    progres: layarKuis.querySelector('[data-kuis-progres]'),
+    timer: layarKuis.querySelector('[data-kuis-timer]'),
+    timerIkon: layarKuis.querySelector('[data-kuis-timer-ikon]'),
+    timerTeks: layarKuis.querySelector('[data-kuis-timer-teks]'),
+    soal: layarKuis.querySelector('[data-kuis-soal]'),
+    gambar: layarKuis.querySelector('[data-kuis-gambar]'),
+    opsi: [...layarKuis.querySelectorAll('[data-kuis-opsi] .option__input')],
+    opsiTeks: [...layarKuis.querySelectorAll('[data-kuis-opsi-teks]')],
+    alasan: layarKuis.querySelector('[data-kuis-alasan]'),
+    alasanJudul: layarKuis.querySelector('[data-kuis-alasan-judul]'),
+    alasanTeks: layarKuis.querySelector('[data-kuis-alasan-teks]'),
+    utama: layarKuis.querySelector('[data-kuis-utama]'),
+    sebelumnya: layarKuis.querySelector('[data-kuis-sebelumnya]'),
+  };
+  const sheetDaftarSoal = document.querySelector('[data-sheet-daftar-soal]');
+  const sheetKumpulKuis = document.querySelector('[data-sheet-kumpul-kuis]');
+
+  const kuis = { nomor: 0, jawaban: [], sisa: 0, selesai: false, timer: null };
+
+  // 872 detik → "14.32"
+  function formatWaktu(detik) {
+    return String(Math.floor(detik / 60)).padStart(2, '0') + '.' + String(detik % 60).padStart(2, '0');
+  }
+
+  // [7, 9] → "7 dan 9"; [5, 7, 9] → "5, 7, dan 9"
+  function gabungNomor(daftar) {
+    if (daftar.length < 3) return daftar.join(' dan ');
+    return daftar.slice(0, -1).join(', ') + ', dan ' + daftar[daftar.length - 1];
+  }
+
+  function jumlahDijawab() {
+    return kuis.jawaban.filter((j) => j !== null).length;
+  }
+
+  function soalBelumDijawab() {
+    return kuis.jawaban.map((j, i) => (j === null ? i + 1 : null)).filter((n) => n !== null);
+  }
+
+  // Badge waktu: abu (normal), kuning (< 5 menit), merah (habis)
+  function perbaruiTimerKuis() {
+    let nada = 'neutral';
+    let ikon = 'icon-badge-clock.svg';
+    if (kuis.selesai) {
+      nada = 'danger';
+      ikon = 'icon-badge-clock-danger.svg';
+    } else if (kuis.sisa < BATAS_WASPADA_DETIK) {
+      nada = 'warning';
+      ikon = 'icon-badge-clock-warning.svg';
+    }
+    elKuis.timer.className = 'badge badge--' + nada;
+    elKuis.timerIkon.src = 'assets/img/' + ikon;
+    elKuis.timerTeks.textContent = kuis.selesai ? 'Waktu habis' : 'Sisa ' + formatWaktu(kuis.sisa);
+  }
+
+  // Action Bar: Berikutnya/Sebelumnya, Kumpulkan jawaban di soal terakhir, Lihat hasil saat waktu habis
+  function perbaruiAksiKuis() {
+    const terakhir = kuis.nomor === KUIS.soal.length - 1;
+    const belum = soalBelumDijawab();
+    const tertahan = terakhir && !kuis.selesai && belum.length > 0;
+
+    elKuis.alasan.hidden = !tertahan;
+    if (tertahan) {
+      elKuis.alasanJudul.textContent = belum.length + ' soal belum dijawab';
+      elKuis.alasanTeks.textContent = 'Jawab soal ' + gabungNomor(belum) + ' dulu, lalu kumpulkan.';
+    }
+
+    if (kuis.selesai) elKuis.utama.textContent = 'Lihat hasil';
+    else elKuis.utama.textContent = terakhir ? 'Kumpulkan jawaban' : 'Berikutnya';
+    elKuis.utama.disabled = tertahan;
+    if (tertahan) elKuis.utama.setAttribute('aria-describedby', 'kuis-alasan');
+    else elKuis.utama.removeAttribute('aria-describedby');
+
+    elKuis.sebelumnya.hidden = kuis.selesai || tertahan || kuis.nomor === 0;
+  }
+
+  function tampilkanSoal() {
+    const soal = KUIS.soal[kuis.nomor];
+    const dijawab = jumlahDijawab();
+
+    elKuis.posisi.textContent = 'Soal ' + (kuis.nomor + 1) + ' dari ' + KUIS.soal.length;
+    elKuis.dijawab.textContent = dijawab + ' dijawab';
+    elKuis.progres.value = dijawab;
+    elKuis.progres.textContent = Math.round((dijawab / KUIS.soal.length) * 100) + '%';
+    elKuis.soal.textContent = soal.teks;
+    elKuis.gambar.hidden = !soal.gambar;
+    elKuis.opsi.forEach((input, i) => {
+      input.checked = kuis.jawaban[kuis.nomor] === i;
+      input.disabled = kuis.selesai;
+      elKuis.opsiTeks[i].textContent = soal.opsi[i];
+    });
+    elKuis.habis.hidden = !kuis.selesai;
+    elKuis.offline.hidden = kuis.selesai || !sedangOffline();
+    perbaruiTimerKuis();
+    perbaruiAksiKuis();
+  }
+
+  function pindahSoal(nomor) {
+    kuis.nomor = nomor;
+    tampilkanSoal();
+    window.scrollTo(0, 0);
+  }
+
+  function hentikanTimerKuis() {
+    clearInterval(kuis.timer);
+    kuis.timer = null;
+  }
+
+  function waktuKuisHabis() {
+    hentikanTimerKuis();
+    kuis.selesai = true;
+    document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
+    tampilkanSoal();
+  }
+
+  // Hitung mundur selama layar kuis tampil
+  function jalankanTimerKuis() {
+    hentikanTimerKuis();
+    if (kuis.selesai) return;
+    kuis.timer = setInterval(() => {
+      if (layarAktif !== 'kuis') {
+        hentikanTimerKuis();
+        return;
+      }
+      kuis.sisa -= 1;
+      if (kuis.sisa <= 0) waktuKuisHabis();
+      else perbaruiTimerKuis();
+    }, 1000);
+  }
+
+  // Pilih jawaban: langsung tersimpan
+  elKuis.opsi.forEach((input, i) => {
+    input.addEventListener('change', () => {
+      kuis.jawaban[kuis.nomor] = i;
+      elKuis.dijawab.textContent = jumlahDijawab() + ' dijawab';
+      elKuis.progres.value = jumlahDijawab();
+      elKuis.progres.textContent = Math.round((jumlahDijawab() / KUIS.soal.length) * 100) + '%';
+      perbaruiAksiKuis();
+    });
+  });
+
+  elKuis.sebelumnya.addEventListener('click', () => pindahSoal(kuis.nomor - 1));
+
+  elKuis.utama.addEventListener('click', () => {
+    if (kuis.selesai) {
+      pergiKe('hasil-kuis/menunggu');
+      return;
+    }
+    if (kuis.nomor < KUIS.soal.length - 1) {
+      pindahSoal(kuis.nomor + 1);
+      return;
+    }
+    bukaKumpulKuis();
+  });
+
+  /* ---------- Sheet Daftar soal (B11-4) ---------- */
+
+  const daftarSoal = sheetDaftarSoal.querySelector('[data-daftar-soal]');
+  const barisSoal = KUIS.soal.map((soal, i) => {
+    const li = buatEl('li');
+    const tombol = buatEl('button', 'list-item list-item--action');
+    tombol.type = 'button';
+    const teks = buatEl('span', 'list-item__text');
+    teks.append(buatEl('span', 'list-item__title', 'Soal ' + (i + 1)), buatEl('span', 'list-item__sub'));
+    const ujung = buatEl('span', 'list-item__trailing');
+    const chevron = buatEl('span', 'list-item__chevron');
+    const ikon = buatEl('img', 'list-item__chevron-icon');
+    Object.assign(ikon, { src: 'assets/img/icon-chevron.svg', width: 20, height: 20, alt: '' });
+    chevron.append(ikon);
+    ujung.append(chevron);
+    tombol.append(teks, ujung);
+    tombol.addEventListener('click', () => {
+      sheetDaftarSoal.close('');
+      pindahSoal(i);
+    });
+    li.append(tombol);
+    daftarSoal.append(li);
+    return tombol;
+  });
+
+  function bukaDaftarSoal() {
+    barisSoal.forEach((tombol, i) => {
+      const dijawab = kuis.jawaban[i] !== null;
+      let status = dijawab ? 'Sudah dijawab' : 'Belum dijawab';
+      if (i === kuis.nomor) status = 'Sedang dibuka · ' + (dijawab ? 'sudah dijawab' : 'belum dijawab');
+      tombol.querySelector('.list-item__sub').textContent = status;
+      if (i === kuis.nomor) tombol.setAttribute('aria-current', 'step');
+      else tombol.removeAttribute('aria-current');
+    });
+    sheetDaftarSoal.querySelector('[data-daftar-soal-ringkas]').textContent = jumlahDijawab() + ' dari ' + KUIS.soal.length + ' soal sudah dijawab';
+    sheetDaftarSoal.querySelector('[data-daftar-soal-kembali]').textContent = 'Kembali ke soal ' + (kuis.nomor + 1);
+    bukaSheet(sheetDaftarSoal);
+  }
+
+  layarKuis.querySelector('[data-buka-daftar-soal]').addEventListener('click', bukaDaftarSoal);
+
+  /* ---------- Sheet Kumpulkan jawaban (B11-5) ---------- */
+
+  function bukaKumpulKuis() {
+    sheetKumpulKuis.querySelector('[data-kumpul-kuis-teks]').textContent =
+      'Semua ' + KUIS.soal.length + ' soal sudah dijawab. Sisa waktu ' + formatWaktu(kuis.sisa) + '.';
+    bukaSheet(sheetKumpulKuis);
+  }
+
+  // "Kumpulkan" → nilai menunggu publikasi (B12-3). "Periksa lagi" cukup menutup sheet.
+  sheetKumpulKuis.querySelector('[data-kumpul-kuis]').addEventListener('click', () => {
+    hentikanTimerKuis();
+    pergiKe('hasil-kuis/menunggu');
+  });
+
+  saatTampil.kuis = (state) => {
+    const contoh = CONTOH_KUIS[state];
+    kuis.nomor = contoh ? contoh.nomor : 0;
+    kuis.sisa = contoh ? contoh.sisa : KUIS.menit * 60;
+    kuis.selesai = kuis.sisa <= 0;
+    // Soal yang sudah dijawab di contoh memakai kunci jawaban (frame Figma memilih A)
+    kuis.jawaban = KUIS.soal.map((soal, i) => (contoh && contoh.dijawab.includes(i) ? soal.kunci : null));
+
+    tampilkanSoal();
+    jalankanTimerKuis();
+    if (state === 'daftar') bukaDaftarSoal();
+    if (state === 'kumpulkan') bukaKumpulKuis();
+  };
+
+  /* ---------- Hasil kuis: dinilai & menunggu publikasi ---------- */
+
+  const layarHasilKuis = document.querySelector('[data-screen="hasil-kuis"]');
+
+  // Daftar pembahasan 10 soal dari data (frame menampilkan 4 baris pertama)
+  function isiDaftarPembahasan() {
+    const daftar = layarHasilKuis.querySelector('[data-varian="dinilai"] .list-group');
+    const baris = KUIS.soal.map((soal, i) => {
+      const benar = KUIS.jawabanHasil[i] === soal.kunci;
+      const li = buatEl('li');
+      const tombol = buatEl('button', 'list-item list-item--action');
+      tombol.type = 'button';
+      const teks = buatEl('span', 'list-item__text');
+      teks.append(buatEl('span', 'list-item__title', 'Soal ' + (i + 1)), buatEl('span', 'list-item__sub', soal.topik));
+      const ujung = buatEl('span', 'list-item__trailing');
+      ujung.append(buatEl('span', 'list-item__meta list-item__meta--' + (benar ? 'success' : 'danger'), benar ? 'Benar' : 'Salah'));
+      const chevron = buatEl('span', 'list-item__chevron');
+      const ikon = buatEl('img', 'list-item__chevron-icon');
+      Object.assign(ikon, { src: 'assets/img/icon-chevron.svg', width: 20, height: 20, alt: '' });
+      chevron.append(ikon);
+      ujung.append(chevron);
+      tombol.append(teks, ujung);
+      tombol.addEventListener('click', () => pergiKe('pembahasan/' + (i + 1)));
+      li.append(tombol);
+      return li;
+    });
+    daftar.replaceChildren(...baris);
+  }
+
+  isiDaftarPembahasan();
+
+  saatTampil['hasil-kuis'] = (state) => {
+    pilihVarian(layarHasilKuis, state, 'dinilai');
+  };
+
+  /* ---------- Pembahasan soal (B12-2): #pembahasan/<nomor soal> ---------- */
+
+  const layarBahas = document.querySelector('[data-screen="pembahasan"]');
+  const elBahas = {
+    status: layarBahas.querySelector('[data-bahas-status]'),
+    statusIkon: layarBahas.querySelector('[data-bahas-status-ikon]'),
+    statusTeks: layarBahas.querySelector('[data-bahas-status-teks]'),
+    soal: layarBahas.querySelector('[data-bahas-soal]'),
+    gambar: layarBahas.querySelector('[data-bahas-gambar]'),
+    opsi: layarBahas.querySelector('[data-bahas-opsi]'),
+    teks: layarBahas.querySelector('[data-bahas-teks]'),
+  };
+
+  function barisOpsiBahas(teks, i, kunci, jawaban) {
+    let jenis = 'muted';
+    if (i === kunci) jenis = 'correct';
+    else if (i === jawaban) jenis = 'wrong';
+
+    const li = buatEl('li', 'option option--' + jenis);
+    const huruf = buatEl('span', 'option__letter', HURUF[i]);
+    huruf.setAttribute('aria-hidden', 'true');
+    li.append(huruf, buatEl('span', 'option__text', teks));
+    if (jenis !== 'muted') {
+      const tanda = buatEl('img', 'option__mark');
+      const altBenar = i === jawaban ? 'Jawabanmu, benar' : 'Kunci jawaban';
+      Object.assign(tanda, {
+        src: 'assets/img/' + (jenis === 'correct' ? 'icon-opsi-benar.svg' : 'icon-opsi-salah.svg'),
+        width: 20,
+        height: 20,
+        alt: jenis === 'correct' ? altBenar : 'Jawabanmu',
+      });
+      li.append(tanda);
+    }
+    return li;
+  }
+
+  saatTampil.pembahasan = (state) => {
+    const nomor = Number(state);
+    const indeks = nomor >= 1 && nomor <= KUIS.soal.length ? nomor - 1 : 3;   // bawaan: soal 4 (frame B12-2)
+    const soal = KUIS.soal[indeks];
+    const jawaban = KUIS.jawabanHasil[indeks];
+    const benar = jawaban === soal.kunci;
+
+    elBahas.status.className = 'badge detail-badge badge--' + (benar ? 'success' : 'danger');
+    elBahas.statusIkon.src = 'assets/img/' + (benar ? 'icon-badge-check.svg' : 'icon-badge-alert.svg');
+    elBahas.statusTeks.textContent = benar ? 'Benar' : 'Salah';
+    elBahas.soal.textContent = soal.teks;
+    elBahas.gambar.hidden = !soal.gambar;
+    elBahas.opsi.replaceChildren(...soal.opsi.map((teks, i) => barisOpsiBahas(teks, i, soal.kunci, jawaban)));
+
+    const pembuka = benar
+      ? 'Jawabanmu ' + HURUF[jawaban] + ', sudah benar.'
+      : 'Jawabanmu ' + HURUF[jawaban] + ', kuncinya ' + HURUF[soal.kunci] + '.';
+    elBahas.teks.replaceChildren();
+    [pembuka, ...soal.bahas].forEach((baris, i) => {
+      if (i > 0) elBahas.teks.append(document.createElement('br'));
+      elBahas.teks.append(baris);
+    });
   };
 
   /* ---------- Mulai ---------- */
